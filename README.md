@@ -2,7 +2,7 @@
 
 A dashboard tracking how transparently and consistently Filecoin governance is conducted each month, across four weighted categories.
 
-**Live dashboard:** https://tanisha-katara.github.io/governance-transparency-index/governance-index.html
+**Live dashboard:** https://gov-transparency-index-filecoin.netlify.app/
 
 ## What it measures
 
