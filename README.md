@@ -2,7 +2,7 @@
 
 A monthly index of how transparently Filecoin governance is run, scored from public activity in `filecoin-project/FIPs` and `filecoin-project/core-devs`, plus public blog posts and Slack FIP explainers.
 
-**Live site:** https://gov-transparency-index-filecoin.netlify.app/
+**Live:** on the [FIPs dashboard](https://filecoinfoundationweb.github.io/fips-dashboard/gti.html) (unlisted: type `gti` in its search box). It reads `MONTHLY_SCORES` and `data/months.json` from this repo on every rebuild.
 
 ## What it measures
 
@@ -18,13 +18,12 @@ Each category is `min(actual, cap) / max points`, and the index is the weighted 
 ## Files
 
 - `data/months.json` — the source of truth: points per category for each month, the Core Devs meeting line, and an evidence note per category
-- `generate_governance_index.py` — builds `index.html` (and a copy at `governance-index.html`) from the data, and keeps `MONTHLY_SCORES` in sync for the [FIPs dashboard](https://filecoinfoundationweb.github.io/fips-dashboard/gti.html)
+- `generate_governance_index.py` — keeps `MONTHLY_SCORES` in sync with the data (the FIPs dashboard reads it) and builds a standalone `index.html` preview
 - `templates/` — the page's head/CSS and chart script
-- `netlify.toml` — Netlify runs the generator and publishes the repo root
 - `DATA-NOTES.md` — how the months since Jul 2026 were scored
 
 ## Adding a month
 
 1. Add an entry to `data/months.json` (copy the previous month and update the points, meeting line and notes).
-2. Run `python3 generate_governance_index.py` and check `index.html` in a browser.
-3. Commit the changed files. Netlify rebuilds the site on every push to `master`.
+2. Run `python3 generate_governance_index.py`. Mark a month still in progress with `"partial": "scored through <date>"`.
+3. Commit the changed files. The FIPs dashboard picks them up on its next rebuild (every 6 hours).

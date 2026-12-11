@@ -126,6 +126,7 @@ MONTHLY_SCORES = {
     "2026-09": {"artifacts": 0.700, "core_devs": 0.000, "comms": 0.333, "github": 0.444},
     "2026-10": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.556},
     "2026-11": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.333, "github": 0.889},
+    "2026-12": {"artifacts": 0.600, "core_devs": 0.000, "comms": 0.778, "github": 0.278},
     # END GENERATED
 }
 
@@ -171,6 +172,7 @@ def load_months():
         raw_index = sum(c["weight"] * ratios[c["id"]] for c in CATEGORIES) * 100
         dt = datetime.date(int(key[:4]), int(key[5:]), 1)
         months.append({"key": key, "date": dt, "points": pts, "ratios": ratios,
+                       "partial": d.get("partial"),
                        "index": round(index, 1), "raw_index": raw_index, "meeting": d["meeting"], "notes": d["notes"]})
     return months
 
@@ -189,6 +191,11 @@ def pct(v):
 
 def full(d):
     return d.strftime("%b %Y")
+
+
+def label(m):
+    """Month label, marked when the month is still in progress."""
+    return full(m["date"]) + (" (to date)" if m.get("partial") else "")
 
 
 # =============================================================================
@@ -241,7 +248,7 @@ def checkmath(m):
         f'<div class="cm-cell"><div class="cm-cell-label" style="color:{c["color"]};">{c["label"]} ({round(c["weight"] * 100)}%)</div>'
         f'<div class="cm-cell-pts">{m["points"][c["id"]]}/{c["max"]} pts → {pct(m["ratios"][c["id"]])}</div>'
         f'<div class="cm-cell-note">{m["notes"][c["id"]]}</div></div>\n' for c in CATEGORIES)
-    return (f'<details class="cm-month"><summary><span>{full(m["date"])} &mdash; <strong>{m["index"]:.1f}%</strong></span>'
+    return (f'<details class="cm-month"><summary><span>{label(m)} &mdash; <strong>{m["index"]:.1f}%</strong></span>'
             f'<span class="cm-tags">{tags}</span></summary>\n'
             f'<div class="cm-formula">Index = {a} = {b} = {m["index"]:.1f}%</div>\n<div class="cm-body">\n'
             f'<div class="cm-meeting"{style}>{m["meeting"]["html"]}</div>\n<div class="cm-grid">\n{cells}</div>\n'
@@ -281,13 +288,13 @@ def methodology(months):
 
 def render(months):
     latest = months[-1]
-    lf = full(latest["date"])
+    lf = label(latest)
     qs = quarters(months)
     head = (ROOT / "templates" / "head.html").read_text(encoding="utf-8")
     charts = (ROOT / "templates" / "charts.js").read_text(encoding="utf-8")
     cats = "".join(cat_card(c, latest["ratios"][c["id"]]) for c in CATEGORIES)
     rows = "".join(
-        f'<tr><td>{full(m["date"])}</td>' + "".join(f'<td>{pct(m["ratios"][c["id"]])}</td>' for c in CATEGORIES)
+        f'<tr><td>{label(m)}</td>' + "".join(f'<td>{pct(m["ratios"][c["id"]])}</td>' for c in CATEGORIES)
         + f'<td><strong>{m["index"]:.1f}%</strong></td></tr>' for m in reversed(months))
     data = {
         "months": [m["date"].strftime("%b '%y") for m in months],
@@ -304,7 +311,7 @@ def render(months):
     <div class="subtitle">Filecoin Protocol &middot; Live GitHub Data</div>
   </div>
   <div class="hero">
-    <div class="hero-label">Overall Index Score &mdash; Latest Complete Month</div>
+    <div class="hero-label">Overall Index Score &mdash; {"Current Month (in progress)" if latest.get("partial") else "Latest Complete Month"}</div>
     <div class="hero-score">{latest["index"]:.1f}</div>
     <div class="hero-max">OUT OF 100</div>
     <div class="hero-month">{lf}</div>
@@ -343,7 +350,7 @@ def render(months):
   </details>
   {methodology(months)}  <div class="footer">
     <p>Governance Transparency Index &middot; Live GitHub Data</p>
-    <p class="update-note">Last generated: {today} &middot; Source: filecoin-project/FIPs + core-devs &middot; Latest complete month: {lf}</p>
+    <p class="update-note">Last generated: {today} &middot; Source: filecoin-project/FIPs + core-devs &middot; Latest month: {lf}</p>
   </div>
 </div>
 <script>

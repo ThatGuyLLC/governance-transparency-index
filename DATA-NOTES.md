@@ -3,9 +3,9 @@
 ## Where the months come from
 
 - **Jul 2024 – Jun 2026** are the scores and evidence notes published on the live site (last generated 2026-07-13), copied into `data/months.json` unchanged. Rebuilding from this repo reproduces that page.
-- **Jul 2026 – Nov 2026** were scored in December 2026 with the same caps and weights, from the sources below.
+- **Jul 2026 – Dec 2026** (December through Dec 11) were scored in December 2026 with the same caps and weights, from the sources below.
 
-## How Jul – Nov 2026 were counted
+## How Jul – Dec 2026 were counted
 
 | Sub-metric | Counted from |
 |---|---|
@@ -27,6 +27,7 @@
 | Sep 2026 | 7/10 | 0/6 | 3/9 | 8/18 | 37.5% |
 | Oct 2026 | 9/10 | 6/6 | 8/9 | 10/18 | 82.0% |
 | Nov 2026 | 6/10 | 6/6 | 3/9 | 16/18 | 73.3% |
+| Dec 2026 (to Dec 11) | 6/10 | 0/6 | 7/9 | 5/18 | 38.9% |
 
 ## Caveats
 

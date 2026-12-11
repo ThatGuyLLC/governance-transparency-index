@@ -1,5 +1,0 @@
-# Netlify builds the site from this repo: the generator renders index.html
-# from data/months.json, and the repo root is published as-is.
-[build]
-  command = "python3 generate_governance_index.py"
-  publish = "."
