@@ -6,7 +6,7 @@ new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:DATA.m
 new Chart(document.getElementById('areaChart'),{type:'line',data:{labels:DATA.months,datasets:DATA.categories.map(c=>{return{label:c.short+' ('+Math.round(c.weight*100)+'%)',data:c.scores,borderColor:c.color,backgroundColor:c.color+'18',fill:true,tension:0.3,pointRadius:2,borderWidth:2}})},options:{responsive:true,plugins:{legend:{position:'bottom',labels:{boxWidth:12,padding:16}},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'%'}}},scales:{y:{min:0,max:100,ticks:{callback:v=>v+'%'}},x:{grid:{display:false},ticks:{maxTicksLimit:12}}}}});
 (function(){
   const container=document.getElementById('sim-sliders'),scoreEl=document.getElementById('sim-score'),latestScores={};
-  DATA.categories.forEach(c=>{latestScores[c.id]=c.scores[latestIdx]/100;});
+  DATA.categories.forEach(c=>{const v=c.scores[latestIdx];latestScores[c.id]=(v===null||v===undefined)?null:v/100;});
   const sliders={};
   DATA.categories.forEach(c=>{
     const g=document.createElement('div');g.className='sim-slider-group';
@@ -16,8 +16,9 @@ new Chart(document.getElementById('areaChart'),{type:'line',data:{labels:DATA.mo
     inp.addEventListener('input',recalc);g.appendChild(lbl);g.appendChild(inp);container.appendChild(g);sliders[c.id]=inp;
   });
   function recalc(){
-    let tw=0;DATA.categories.forEach(c=>{tw+=parseInt(sliders[c.id].value);});if(!tw)tw=1;
-    let score=0;DATA.categories.forEach(c=>{const w=parseInt(sliders[c.id].value)/tw;document.getElementById('sw-'+c.id).textContent=Math.round(w*100)+'%';score+=latestScores[c.id]*w;});
+    let tw=0;DATA.categories.forEach(c=>{if(latestScores[c.id]!==null)tw+=parseInt(sliders[c.id].value);});if(!tw)tw=1;
+    let score=0;DATA.categories.forEach(c=>{const ex=latestScores[c.id]===null,w=ex?0:parseInt(sliders[c.id].value)/tw;document.getElementById('sw-'+c.id).textContent=ex?'excluded':Math.round(w*100)+'%';score+=ex?0:latestScores[c.id]*w;});
     scoreEl.textContent=(score*100).toFixed(1);
   }
+  if(Object.values(latestScores).some(v=>v===null))recalc();
 })();

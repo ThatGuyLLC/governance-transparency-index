@@ -93,7 +93,8 @@ CATEGORIES = [
 
 # =============================================================================
 # MONTHLY_SCORES — generated from data/months.json by this script; do not edit
-# by hand. Ratios between 0 and 1. The FIPs dashboard reads this block.
+# by hand. Ratios between 0 and 1; None means the category was excluded that
+# month and the other weights are rescaled. The FIPs dashboard reads this block.
 # =============================================================================
 MONTHLY_SCORES = {
     # BEGIN GENERATED
@@ -123,10 +124,10 @@ MONTHLY_SCORES = {
     "2026-06": {"artifacts": 0.600, "core_devs": 0.833, "comms": 0.889, "github": 0.667},
     "2026-07": {"artifacts": 0.000, "core_devs": 0.167, "comms": 0.111, "github": 0.389},
     "2026-08": {"artifacts": 0.500, "core_devs": 1.000, "comms": 0.000, "github": 0.611},
-    "2026-09": {"artifacts": 0.700, "core_devs": 0.000, "comms": 0.333, "github": 0.444},
+    "2026-09": {"artifacts": 0.700, "core_devs": None, "comms": 0.333, "github": 0.444},
     "2026-10": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.556},
     "2026-11": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.333, "github": 0.889},
-    "2026-12": {"artifacts": 0.600, "core_devs": 0.000, "comms": 0.778, "github": 0.278},
+    "2026-12": {"artifacts": 0.600, "core_devs": None, "comms": 0.778, "github": 0.278},
     # END GENERATED
 }
 
@@ -141,7 +142,7 @@ MEETING_CALENDAR = [
     ("#92", "Jun 2026", "#222"), ("#93", "Aug 2026", "#223"), ("#94", "Aug 2026", "#225"),
     ("#95", "Oct 2026", "#229"), ("#96", "Nov 2026", "#230"),
 ]
-NO_MEETING_MONTHS = ["Jul 2024", "Oct 2024", "Jan 2025", "Apr 2025", "Jul 2025", "Jul 2026", "Sep 2026"]
+NO_MEETING_MONTHS = ["Jul 2024", "Oct 2024", "Jan 2025", "Apr 2025", "Jul 2025", "Jul 2026", "Sep 2026 (cancelled; excluded)", "Dec 2026 (holidays; excluded)"]
 NOTABLE_EVENTS = [
     ("NV27 mainnet Sep 24, 2025", "2025-09"),
     ("NV28 Fire Horse FIPs accepted", "2026-04"),
@@ -162,18 +163,23 @@ def load_months():
     for key in sorted(data):
         d = data[key]
         pts = d["points"]
+        excluded = d.get("excluded", {})
         ratios = {}
         for c in CATEGORIES:
             p = pts[c["id"]]
             if not 0 <= p <= c["max"]:
                 raise ValueError(f"{key}: {c['id']} points {p} outside 0..{c['max']}")
-            ratios[c["id"]] = p / c["max"]
-        index = sum(c["weight"] * round(ratios[c["id"]], 3) for c in CATEGORIES) * 100
-        raw_index = sum(c["weight"] * ratios[c["id"]] for c in CATEGORIES) * 100
+            ratios[c["id"]] = None if c["id"] in excluded else p / c["max"]
+        # A category excluded for the month (e.g. no Core Devs call scheduled over the
+        # holidays) drops out, and the remaining weights are rescaled to sum to 1.
+        inc = [c for c in CATEGORIES if ratios[c["id"]] is not None]
+        wsum = sum(c["weight"] for c in inc)
+        index = sum(c["weight"] * round(ratios[c["id"]], 3) for c in inc) / wsum * 100
+        raw_index = sum(c["weight"] * ratios[c["id"]] for c in inc) / wsum * 100
         dt = datetime.date(int(key[:4]), int(key[5:]), 1)
         months.append({"key": key, "date": dt, "points": pts, "ratios": ratios,
                        "partial": d.get("partial"),
-                       "index": round(index, 1), "raw_index": raw_index, "meeting": d["meeting"], "notes": d["notes"]})
+                       "excluded": excluded, "index": round(index, 1), "raw_index": raw_index, "meeting": d["meeting"], "notes": d["notes"]})
     return months
 
 
@@ -186,7 +192,7 @@ def quarters(months):
 
 
 def pct(v):
-    return f"{v * 100:.1f}%"
+    return "—" if v is None else f"{v * 100:.1f}%"
 
 
 def full(d):
@@ -203,13 +209,13 @@ def label(m):
 # =============================================================================
 def ring(c, ratio):
     circ = 2 * math.pi * 34
-    r = round(ratio, 3)
+    r = round(ratio or 0, 3)
     on, off = circ * r, circ * (1 - r)
     return (f'<svg width="80" height="80" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" '
             f'stroke="rgba(148,163,184,0.2)" stroke-width="6"/><circle cx="40" cy="40" r="34" fill="none" '
             f'stroke="{c["color"]}" stroke-width="6" stroke-dasharray="{on:.1f} {off:.1f}" '
             f'stroke-dashoffset="{circ / 4:.1f}" stroke-linecap="round"/><text x="40" y="44" text-anchor="middle" '
-            f'fill="#e2e8f0" font-size="16" font-weight="700">{ratio * 100:.1f}</text></svg>')
+            f'fill="#e2e8f0" font-size="16" font-weight="700">{"—" if ratio is None else f"{ratio * 100:.1f}"}</text></svg>')
 
 
 def cat_card(c, ratio):
@@ -238,16 +244,28 @@ def q_cards(qs):
 
 
 def checkmath(m):
+    ex = m["excluded"]
+    inc = [c for c in CATEGORIES if c["id"] not in ex]
     tags = "".join(
-        f'<span class="cm-tag" style="background:{c["color"]}22;color:{c["color"]};">{c["label"]}: {m["points"][c["id"]]}/{c["max"]}</span>'
+        f'<span class="cm-tag" style="background:{c["color"]}22;color:{c["color"]};">{c["label"]}: '
+        + ("excluded" if c["id"] in ex else f'{m["points"][c["id"]]}/{c["max"]}') + '</span>'
         for c in CATEGORIES)
-    a = " + ".join(f'{c["weight"]:.2f}×({m["points"][c["id"]]}/{c["max"]})' for c in CATEGORIES)
-    b = " + ".join(f'{c["weight"]:.2f}×{m["ratios"][c["id"]]:.3f}' for c in CATEGORIES)
+    a = " + ".join(f'{c["weight"]:.2f}×({m["points"][c["id"]]}/{c["max"]})' for c in inc)
+    b = " + ".join(f'{c["weight"]:.2f}×{m["ratios"][c["id"]]:.3f}' for c in inc)
+    if ex:
+        wsum = sum(c["weight"] for c in inc)
+        a, b = f"({a}) ÷ {wsum:.2f}", f"({b}) ÷ {wsum:.2f}"
     style = ' style="color:rgb(100,116,139);"' if m["meeting"].get("muted") else ""
-    cells = "".join(
-        f'<div class="cm-cell"><div class="cm-cell-label" style="color:{c["color"]};">{c["label"]} ({round(c["weight"] * 100)}%)</div>'
-        f'<div class="cm-cell-pts">{m["points"][c["id"]]}/{c["max"]} pts → {pct(m["ratios"][c["id"]])}</div>'
-        f'<div class="cm-cell-note">{m["notes"][c["id"]]}</div></div>\n' for c in CATEGORIES)
+
+    def cell(c):
+        if c["id"] in ex:
+            pts, note = "Excluded", f'{ex[c["id"]]} — left out of this month\'s index'
+        else:
+            pts = f'{m["points"][c["id"]]}/{c["max"]} pts → {pct(m["ratios"][c["id"]])}'
+            note = m["notes"][c["id"]]
+        return (f'<div class="cm-cell"><div class="cm-cell-label" style="color:{c["color"]};">{c["label"]} ({round(c["weight"] * 100)}%)</div>'
+                f'<div class="cm-cell-pts">{pts}</div><div class="cm-cell-note">{note}</div></div>\n')
+    cells = "".join(cell(c) for c in CATEGORIES)
     return (f'<details class="cm-month"><summary><span>{label(m)} &mdash; <strong>{m["index"]:.1f}%</strong></span>'
             f'<span class="cm-tags">{tags}</span></summary>\n'
             f'<div class="cm-formula">Index = {a} = {b} = {m["index"]:.1f}%</div>\n<div class="cm-body">\n'
@@ -272,7 +290,7 @@ def methodology(months):
       <p>Each category = <code>min(actual, cap) &divide; denominator</code>. Anti-spam caps prevent gaming.</p>
       <h4>Categories</h4>
       <p><strong>Artifacts ({w['artifacts']:.0%}, max 10 pts):</strong> Charter/governance doc updates (cap 2) + GH announcements (cap 4) + FIP decision log updates (cap 4).</p>
-      <p><strong>Core Devs ({w['core_devs']:.0%}, max 6 pts):</strong> Agenda published (cap 1) + Meeting recording published (cap 1) + Decisions &amp; Action Items (cap 4). Months with no meeting score 0 on all three sub-metrics unless an agenda was published for a future meeting. Recordings were on YouTube for meetings #73&ndash;#81; from #82 (Aug 2025) onward they are hosted on danny.spesh.com, and from #92 also on Filecoin (IPFS links in the core-devs README).</p>
+      <p><strong>Core Devs ({w['core_devs']:.0%}, max 6 pts):</strong> Agenda published (cap 1) + Meeting recording published (cap 1) + Decisions &amp; Action Items (cap 4). Months with no meeting score 0 on all three sub-metrics unless an agenda was published for a future meeting. When no call is scheduled for a known reason (for example the December holidays), Core Devs is excluded for that month instead and the other weights are rescaled. Recordings were on YouTube for meetings #73&ndash;#81; from #82 (Aug 2025) onward they are hosted on danny.spesh.com, and from #92 also on Filecoin (IPFS links in the core-devs README).</p>
       <p><strong>Communications ({w['comms']:.0%}, max 9 pts):</strong> Gov &amp; network upgrade updates on GitHub (cap 6) + Public blogs / FIP explainers (cap 3). Includes FIP one-pager explainers published on Slack.</p>
       <p><strong>GitHub Activity ({w['github']:.0%}, max 18 pts):</strong> Issue updates (cap 6) + PR review comments (cap 6) + FIP lifecycle transitions (cap 6).</p>
       <h4>Data Source: Live GitHub</h4>
@@ -301,7 +319,7 @@ def render(months):
         "monthsFull": [full(m["date"]) for m in months],
         "indexScores": [m["index"] for m in months],
         "categories": [{"id": c["id"], "name": c["name"], "short": c["short"], "weight": c["weight"], "color": c["color"],
-                        "scores": [round(m["ratios"][c["id"]] * 100, 1) for m in months]} for c in CATEGORIES],
+                        "scores": [None if m["ratios"][c["id"]] is None else round(m["ratios"][c["id"]] * 100, 1) for m in months]} for c in CATEGORIES],
     }
     today = datetime.date.today().isoformat()
     return f"""{head}<body>
@@ -365,7 +383,7 @@ def write_scores(months):
     path = Path(__file__)
     src = path.read_text(encoding="utf-8")
     body = "".join(
-        f'    "{m["key"]}": {{' + ", ".join(f'"{c["id"]}": {m["ratios"][c["id"]]:.3f}' for c in CATEGORIES) + "},\n"
+        f'    "{m["key"]}": {{' + ", ".join(f'"{c["id"]}": ' + ("None" if m["ratios"][c["id"]] is None else f'{m["ratios"][c["id"]]:.3f}') for c in CATEGORIES) + "},\n"
         for m in months)
     new = re.sub(r"(    # BEGIN GENERATED\n).*?(    # END GENERATED\n)", lambda mo: mo.group(1) + body + mo.group(2), src, flags=re.S)
     if new != src:
