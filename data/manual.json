@@ -1,5 +1,5 @@
 {
- "_about": "Items GitHub can't see, merged into the score by generate_governance_index.py. Blog posts and newsletters are in public_blogs; governance posts in public Slack channels (#fil-gov, #fil-governance-wg) are in slack_posts, pulled read-only from Slack. Both count toward 'Blog posts, explainers & Slack announcements'.",
+ "_about": "Items GitHub can't see, merged in by generate_governance_index.py. `team` lists the Filecoin Foundation governance staff and when each held the role: only their work counts. `slack_posts` are their posts in #fil-gov, #fil-fips, #fil-implementers, #fil-governance-wg and the members-only #fil-core-devs, pulled read-only. `public_blogs` are posts the department published or coordinated; entries with `not_counted` are kept for the record but don't score. `implementers_calls` takes Implementers call records (title, url, date) when there's a public link. `excluded` lists months where a category is left out, with the reason.",
  "meetings": {
   "74": {
    "date": "2024-09-06",
@@ -41,6 +41,9 @@
   }
  },
  "excluded": {
+  "2025-01": {
+   "core_devs": "January Core Devs call cancelled for the holidays"
+  },
   "2025-04": {
    "core_devs": "April Core Devs slot cancelled during the governance handover"
   },
@@ -91,7 +94,8 @@
   {
    "title": "Filecoin Foundation 2024 Annual Report (governance section)",
    "url": "https://fil.org/blog",
-   "date": "2025-01-13"
+   "date": "2025-01-13",
+   "not_counted": "FF annual report, not a governance-team post"
   },
   {
    "title": "Fresh From FF: February, 2025",
@@ -121,7 +125,8 @@
   {
    "title": "Filecoin Foundation Quarterly Update: April, 2025",
    "url": "https://fil.org/blog/filecoin-foundation-quarterly-update-april-2025",
-   "date": "2025-04-21"
+   "date": "2025-04-21",
+   "not_counted": "FF quarterly update, not a governance-team post"
   },
   {
    "title": "Fresh From FF: May, 2025",
@@ -131,7 +136,8 @@
   {
    "title": "FIL Dev Summit 6 Toronto: Takeaways and Next Steps",
    "url": "https://filecoin.io/blog/fil-dev-summit-6-toronto-takeaways-and-next-steps",
-   "date": "2025-05-28"
+   "date": "2025-05-28",
+   "not_counted": "FIL Dev Summit recap, not a governance-team post"
   },
   {
    "title": "Fresh From FF: June, 2025 (FIP pipeline)",
@@ -146,7 +152,8 @@
   {
    "title": "Filecoin News 113: Network Version 26 is live",
    "url": "https://filecoin.io/blog/filecoin-news-113",
-   "date": "2025-07-22"
+   "date": "2025-07-22",
+   "not_counted": "Filecoin News newsletter, not a governance-team post"
   },
   {
    "title": "Fresh From FF: September, 2025 (NV27 FIPs)",
@@ -176,32 +183,38 @@
   {
    "title": "Fil+ December 2025 Monthly Update (governance items)",
    "url": "https://fil.org/filecoin-plus/monthly-updates/december-2025",
-   "date": "2025-12-16"
+   "date": "2025-12-16",
+   "not_counted": "Fil+ team update"
   },
   {
    "title": "Filecoin in 2025: Year in Review",
    "url": "https://filecoin.io/blog/posts/filecoin-in-2025-year-in-review/",
-   "date": "2026-01-12"
+   "date": "2026-01-12",
+   "not_counted": "Year in review, not a governance-team post"
   },
   {
    "title": "Filecoin News 120 (Constellation Program)",
    "url": "https://filecoin.io/blog/filecoin-news-120",
-   "date": "2026-01-14"
+   "date": "2026-01-14",
+   "not_counted": "Filecoin News newsletter, not a governance-team post"
   },
   {
    "title": "Fil+ January 2026 Monthly Update (governance items)",
    "url": "https://fil.org/filecoin-plus/monthly-updates/january-2026",
-   "date": "2026-01-20"
+   "date": "2026-01-20",
+   "not_counted": "Fil+ team update"
   },
   {
    "title": "Filecoin Foundation 2025 Annual Report",
    "url": "https://fil.org/blog/2025-annual-report",
-   "date": "2026-01-29"
+   "date": "2026-01-29",
+   "not_counted": "FF annual report, not a governance-team post"
   },
   {
    "title": "The 2026 Filecoin Network Strategy",
    "url": "https://www.filecoin.io/blog/the-2026-filecoin-network-strategy",
-   "date": "2026-02-21"
+   "date": "2026-02-21",
+   "not_counted": "Network strategy post, not a governance-team post"
   },
   {
    "title": "Filecoin's NV28 Fire Horse Network Upgrade is Here",
@@ -211,21 +224,31 @@
   {
    "title": "Solstice: Towards a Filecoin Service Economy",
    "url": "https://filecoin.io/blog/Solstice-Towards-a-Filecoin-Service-Economy",
-   "date": "2026-07-17"
+   "date": "2026-07-17",
+   "not_counted": "Solstice proposal post by its authors"
   },
   {
    "title": "New Products and Reward Mechanics Optimize the Filecoin Network for Enterprises and Agents",
    "url": "https://filecoin.io/blog",
-   "date": "2026-10-15"
+   "date": "2026-10-15",
+   "not_counted": "Product post, not a governance-team post"
   },
   {
    "title": "Solstice: A New Reward Mechanism for the Filecoin Network",
    "url": "https://www.filecoin.io/community-hub",
-   "date": "2026-10-19"
+   "date": "2026-10-19",
+   "not_counted": "Solstice explainer by its authors"
   }
  ],
  "recordings": [],
  "slack_posts": [
+  {
+   "title": "#fil-fips: nv24 planning thread open",
+   "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1721330166249869",
+   "date": "2024-07-18",
+   "source": "slack",
+   "channel": "#fil-fips"
+  },
   {
    "title": "#fil-gov: FIP-0086 enters Last Call",
    "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1721398969169569",
@@ -234,11 +257,25 @@
    "channel": "#fil-gov"
   },
   {
+   "title": "#fil-fips: FIP-0086 enters Last Call",
+   "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1721398770142669",
+   "date": "2024-07-19",
+   "source": "slack",
+   "channel": "#fil-fips"
+  },
+  {
    "title": "#fil-gov: Community Governance Call moved to Aug 5",
    "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1722007020915779",
    "date": "2024-07-26",
    "source": "slack",
    "channel": "#fil-gov"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #73 is live",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1722528206624189",
+   "date": "2024-08-01",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-gov: Community Governance Call announcement (Aug 5)",
@@ -255,6 +292,13 @@
    "channel": "#fil-gov"
   },
   {
+   "title": "#fil-fips: FIP-0086 Accepted",
+   "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1722641724637419",
+   "date": "2024-08-02",
+   "source": "slack",
+   "channel": "#fil-fips"
+  },
+  {
    "title": "#fil-gov: Governance team update: Metropolis, on-chain voting, working groups",
    "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1722889324204329",
    "date": "2024-08-05",
@@ -262,11 +306,60 @@
    "channel": "#fil-gov"
   },
   {
+   "title": "#fil-fips: Metropolis temperature-check tool",
+   "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1722897610089289",
+   "date": "2024-08-05",
+   "source": "slack",
+   "channel": "#fil-fips"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #73 recording, notes and slides",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1723227073585849",
+   "date": "2024-08-09",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
+   "title": "#fil-fips: nv24 upgrade scope and timeline",
+   "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1723559969786729",
+   "date": "2024-08-13",
+   "source": "slack",
+   "channel": "#fil-fips"
+  },
+  {
+   "title": "#fil-core-devs: 2025 network upgrade schedule proposed",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1723666328724219",
+   "date": "2024-08-14",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
    "title": "#fil-gov: FIP0001v2 one-pager",
    "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1723830918185139",
    "date": "2024-08-16",
    "source": "slack",
    "channel": "#fil-gov"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #74 agenda open",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1724090809926589",
+   "date": "2024-08-19",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs meeting-time proposal",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1724166529811609",
+   "date": "2024-08-20",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
+   "title": "#fil-fips: FIP-0081 enters Last Call",
+   "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1724278020602399",
+   "date": "2024-08-21",
+   "source": "slack",
+   "channel": "#fil-fips"
   },
   {
    "title": "#fil-gov: Next Community Governance Call (Sep 9)",
@@ -295,6 +388,20 @@
    "date": "2024-08-29",
    "source": "slack",
    "channel": "#fil-gov"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #74 agenda topics",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1725046130478039",
+   "date": "2024-08-30",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #74 meeting link",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1725580938899609",
+   "date": "2024-09-05",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-gov: Community Governance Call cancelled (Sep 9)",
@@ -339,6 +446,13 @@
    "channel": "#fil-fips"
   },
   {
+   "title": "#fil-core-devs: Core Devs #74 recording and notes",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1726166020877049",
+   "date": "2024-09-12",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
    "title": "#fil-gov: FIP-0081 office hours announcement",
    "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1726503426098279",
    "date": "2024-09-16",
@@ -351,6 +465,13 @@
    "date": "2024-09-19",
    "source": "slack",
    "channel": "#fil-fips"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #75 agenda open",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1727117459863599",
+   "date": "2024-09-23",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-fips: FIP-0095 Accepted",
@@ -367,11 +488,25 @@
    "channel": "#fil-fips"
   },
   {
+   "title": "#fil-core-devs: Core Devs #75 last call for agenda items",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1727887546438619",
+   "date": "2024-10-02",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
    "title": "#fil-fips: nv25 planning thread open",
    "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1728493314950729",
    "date": "2024-10-09",
    "source": "slack",
    "channel": "#fil-fips"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs call agenda and date (Nov)",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1729535011314579",
+   "date": "2024-10-21",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-fips: nv25 FIP check-in",
@@ -388,11 +523,32 @@
    "channel": "#fil-fips"
   },
   {
+   "title": "#fil-core-devs: Core Devs #75 agenda (Nov 14)",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1731531444497479",
+   "date": "2024-11-13",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
    "title": "#fil-gov: FIP-0097 one-pager",
    "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1732567302881899",
    "date": "2024-11-25",
    "source": "slack",
    "channel": "#fil-gov"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #75 recording and next call",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1732662471777279",
+   "date": "2024-11-26",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #76 agenda check",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1733152317698519",
+   "date": "2024-12-02",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-implementers: 2025 upgrade schedule question for implementers",
@@ -437,6 +593,13 @@
    "channel": "#fil-fips"
   },
   {
+   "title": "#fil-core-devs: January Core Devs cancelled (holidays)",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1735820379588119",
+   "date": "2025-01-02",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
    "title": "#fil-fips: FIP-0097 Accepted",
    "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1736174473228969",
    "date": "2025-01-06",
@@ -449,6 +612,13 @@
    "date": "2025-01-08",
    "source": "slack",
    "channel": "#fil-implementers"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #76 recording",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1736853757481469",
+   "date": "2025-01-14",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-fips: FIP editor reminders and outstanding tasks",
@@ -472,11 +642,25 @@
    "channel": "#fil-fips"
   },
   {
+   "title": "#fil-core-devs: Core Devs #77 agenda",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1737995713408539",
+   "date": "2025-01-27",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
    "title": "#fil-implementers: nv25 timeline check",
    "url": "https://filecoinproject.slack.com/archives/C05P37R9KQD/p1738597919362899",
    "date": "2025-02-03",
    "source": "slack",
    "channel": "#fil-implementers"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #77 agenda items and time change",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1738790487697079",
+   "date": "2025-02-05",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-fips: FIP-0098 Last Call extended",
@@ -498,6 +682,20 @@
    "date": "2025-02-14",
    "source": "slack",
    "channel": "#fil-fips"
+  },
+  {
+   "title": "#fil-core-devs: FIP-0100 enters Last Call",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1739555697572669",
+   "date": "2025-02-14",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
+  },
+  {
+   "title": "#fil-core-devs: Core Devs #77 recording and next call",
+   "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1739990940138479",
+   "date": "2025-02-19",
+   "source": "slack",
+   "channel": "#fil-core-devs (private)"
   },
   {
    "title": "#fil-fips: FIP-0098 Accepted",
@@ -1528,5 +1726,50 @@
    "source": "slack",
    "channel": "#fil-implementers"
   }
- ]
+ ],
+ "team": [
+  {
+   "name": "Kaitlin Beegle",
+   "github": "kaitlin-beegle",
+   "slack": "U028U8WH18B",
+   "from": "2024-07",
+   "to": "2024-12"
+  },
+  {
+   "name": "Kelechukwu (Lucky) Nwachukwu",
+   "github": "luckyparadise",
+   "slack": "U041DUE104Q",
+   "from": "2024-07",
+   "to": "2025-03"
+  },
+  {
+   "name": "Danny O'Brien (acting head of governance)",
+   "github": "dannyob",
+   "slack": "U0270NSUMRQ",
+   "from": "2024-12",
+   "to": "2025-08"
+  },
+  {
+   "name": "Tanisha Katara",
+   "github": "Tanisha-fil",
+   "slack": "U08LJF9NHUK",
+   "from": "2025-04",
+   "to": "2026-02"
+  },
+  {
+   "name": "Michael Madoff (Head of Governance)",
+   "github": "",
+   "slack": "U097EV10JJU",
+   "from": "2025-08",
+   "to": ""
+  },
+  {
+   "name": "Christian Taylor (Governance PM)",
+   "github": "ThatGuyLLC",
+   "slack": "U0AE15P262G",
+   "from": "2026-02",
+   "to": ""
+  }
+ ],
+ "implementers_calls": []
 }

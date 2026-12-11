@@ -1,30 +1,44 @@
-# Filecoin Governance Transparency Index
+# Filecoin Governance Team Performance Index
 
-A monthly index of how openly Filecoin governance work is carried out and documented. Every point is a linked public item from `filecoin-project/FIPs`, `filecoin-project/core-devs` and the network upgrade thread, plus public blog posts and Slack FIP explainers.
+A monthly grade for the Filecoin Foundation governance team, based on its own duties:
 
-**Live:** on the [FIPs dashboard](https://filecoinfoundationweb.github.io/fips-dashboard/gti.html) (unlisted: type `gti` in its search box). It reads `MONTHLY_SCORES` and `data/months.json` from this repo on every rebuild.
+- stewarding FIPs through Last Call and acceptance
+- running the Core Devs cycle
+- coordinating network upgrades
+- keeping the community informed
+
+Only work done by the team counts, and every point links to a public item in GitHub or the governance Slack channels.
+
+The repository keeps its original name, governance-transparency-index.
+
+**Live:** on the [FIPs dashboard](https://filecoinfoundationweb.github.io/fips-dashboard/gti.html). The page is unlisted: type `gti` in the dashboard's search box to find it. The dashboard reads `MONTHLY_SCORES` and `data/months.json` from this repo on every rebuild.
 
 ## What it measures
 
-| Category | Weight | Max points | Sub-metrics (cap) |
+| Category | Weight | Max points | Sub-metrics |
 |---|---|---|---|
-| Published Governance Artifacts | 25% | 10 | Charter & governance doc updates (2), GitHub announcements (4), FIP status decisions (4) |
-| Core Devs Transparency | 25% | 6 | Agenda published before the call (1), recording published (1), decisions & action items in the notes (4) |
-| Governance Communications | 20% | 9 | Governance & upgrade updates on GitHub (6), blog posts, FIP explainers & Slack announcements (3) |
-| GitHub Activity Index | 30% | 18 | Issues opened or closed (6), PR reviews & review comments (6), FIP lifecycle transitions (6) |
+| FIP Process Stewardship | 30% | 9 | Last Call & Accepted FIPs announced (3, duty), FIP status PRs the team opened, approved or merged (3, duty), FIP PRs & Discussions worked on (cap 3) |
+| Core Devs Cycle | 30% | 5 | Agenda, announcement, recording, notes, recap or follow-up (1 each, duties) |
+| Network Upgrade Coordination | 20% | 4 | Upgrade coordination posts, Implementers calls and upgrade announcements (cap 4) |
+| Announcements and Repo Upkeep | 20% | 6 | Announcements, weekly updates & blog posts (cap 4), PRs, issues & commits in FIPs and core-devs (cap 2) |
 
-Each category is `min(items, cap) / max points`, and the index is the weighted sum. See `DATA-NOTES.md` for exactly what counts.
+Duties score the share of what was due, with full marks when nothing was due. Activity sub-metrics count items up to a cap. The index is the weighted sum of the four categories. See `DATA-NOTES.md` for exactly what counts and who is on the team.
 
 ## Files
 
-- `collect.py` — pulls the public items from GitHub into `data/items.json` and `data/meetings.json` (needs the GitHub CLI)
-- `data/manual.json` — blog posts, public Slack governance posts, meeting-date fixes and months where a Core Devs call was cancelled
-- `generate_governance_index.py` — scores each month from the items, writes `data/months.json` and `MONTHLY_SCORES` (read by the [FIPs dashboard](https://filecoinfoundationweb.github.io/fips-dashboard/gti.html)) and a standalone `index.html`
-- `templates/` — the standalone page's head/CSS and chart script
-- `DATA-NOTES.md` — what counts for each sub-metric
+- `collect.py`: pulls the GitHub record, with who did each thing, into `data/items.json` and `data/meetings.json`. Needs the GitHub CLI.
+- `data/manual.json`: the team and their tenures, the team's Slack posts, blog posts, Implementers call records, meeting-date fixes and cancelled calls.
+- `generate_governance_index.py`: scores each month and writes three outputs:
+  - `data/months.json`
+  - `MONTHLY_SCORES` (read by the FIPs dashboard)
+  - a standalone `index.html`
+- `templates/`: the standalone page's head/CSS and chart script.
+- `DATA-NOTES.md`: what counts for each sub-metric.
 
 ## Updating
 
 1. Run `python3 collect.py`.
-2. Add any new blog posts, #fil-gov / #fil-governance-wg posts or cancelled calls to `data/manual.json`.
-3. Run `python3 generate_governance_index.py` and commit. The dashboard picks it up on its next rebuild (every 6 hours).
+2. Add the team's new Slack posts, blog posts, Implementers calls and any cancelled calls to `data/manual.json`. When someone joins or leaves, update `team`.
+3. Run `python3 generate_governance_index.py` and commit.
+
+The dashboard picks up the change on its next rebuild, which runs every 6 hours.

@@ -6,16 +6,18 @@
   "recording_url": "https://youtu.be/ibkfXroadU8",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/176",
   "agenda_created": "2024-07-19T14:33:43Z",
-  "decisions": [
-   "Further discussion and refinement of the proposal.",
-   "Potential creation of detailed scatter plots and historical data visualizations to support the proposal.",
-   "Continued collaboration and active development to finalize and implement the simplified termination penalty system.",
-   "Further Discussions:",
-   "Plan to discuss the concerns offline and in the implementer sync meetings.",
-   "Aim to improve coordination among implementers to support network users and align priorities for upcoming upgrades.",
-   "Immediate Actions:",
-   "Amplify the deprecation notice message in various channels.",
-   "Ensure SPs are informed and prepared for the NV23 upgrade."
+  "agenda_by": "luckyparadise",
+  "agenda_comments": [
+   {
+    "by": "momack2",
+    "date": "2024-08-01",
+    "url": "https://github.com/filecoin-project/core-devs/issues/176#issuecomment-2263263160"
+   },
+   {
+    "by": "luckyparadise",
+    "date": "2024-08-01",
+    "url": "https://github.com/filecoin-project/core-devs/issues/176#issuecomment-2263283255"
+   }
   ]
  },
  {
@@ -25,14 +27,13 @@
   "recording_url": "https://youtu.be/sneAmyEFAwU",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/178",
   "agenda_created": "2024-08-19T18:04:19Z",
-  "_why": "README lists 'August 6, 2024'; the agenda issue (#178) was opened Aug 19 for the Sep 6 call",
-  "decisions": [
-   "Public Communication: A summary of on-chain voting processes and other pathways will be shared in the near future to reintroduce key concepts.",
-   "Community Engagement: Kaitlin urged participants to attend the monthly governance calls or book personal office hours for more in-depth discussions or clarifica",
-   "Network Upgrade Proposal: A slight delay is proposed for the NV24 timeline due to the current readiness of F3 and other features in the upgrade.",
-   "CPU and Bandwidth Optimizations: Additional changes, including aggressive bandwidth optimizations, are under consideration. These changes could reduce bandwidth",
-   "Further testing is planned to validate the implementation of the MCopy opcode.",
-   "Continued collaboration and review are needed to finalize the PR and integrate it into the network."
+  "agenda_by": "luckyparadise",
+  "agenda_comments": [
+   {
+    "by": "jennijuju",
+    "date": "2024-08-19",
+    "url": "https://github.com/filecoin-project/core-devs/issues/178#issuecomment-2297156344"
+   }
   ]
  },
  {
@@ -42,17 +43,8 @@
   "recording_url": "https://www.youtube.com/watch?v=LXFhPbPyU38",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/181",
   "agenda_created": "2024-09-23T18:48:20Z",
-  "decisions": [
-   "Continue comprehensive testing and resolution of F3-related issues.",
-   "Confirm and finalize NV25 activation timeline.",
-   "Ensure timely and clear communication regarding F3 updates.",
-   "Continue monitoring Calibnet and evaluate F3 performance against expectations.",
-   "Finalize public dashboard for community visibility.",
-   "Collect more data to confirm readiness for F3 activation in NV25.",
-   "F3 team to provide updated data and monitoring insights by next Wednesday.",
-   "Public discussion of timeline deferred until more evidence and confirmation are gathered.",
-   "Lucky to share a discussion post in the Core Devs channel regarding group composition and engagement improvements."
-  ]
+  "agenda_by": "luckyparadise",
+  "agenda_comments": []
  },
  {
   "n": 76,
@@ -61,15 +53,13 @@
   "recording_url": "https://youtu.be/UDPvCb90C9E",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/186",
   "agenda_created": "2024-11-26T23:02:35Z",
-  "decisions": [
-   "FIP Status: Governance discussion ongoing (PR #1084).",
-   "Implementation Timeline: Work in progress, aiming for merge readiness by end of the week.",
-   "Target Upgrade: NV26 (April 2025), depending on governance approval and implementer commitments.",
-   "Continue refining parameters to:",
-   "Further reduce bootstrap duration and bandwidth.",
-   "Minimize distance from the chain head.",
-   "Publish detailed metrics and updates in the Lotus repo discussions tab.",
-   "Public Grafana dashboards available for deeper insights."
+  "agenda_by": "luckyparadise",
+  "agenda_comments": [
+   {
+    "by": "rjan90",
+    "date": "2024-12-02",
+    "url": "https://github.com/filecoin-project/core-devs/issues/186#issuecomment-2511949893"
+   }
   ]
  },
  {
@@ -79,16 +69,23 @@
   "recording_url": "https://youtu.be/RewkL5t_114",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/188",
   "agenda_created": "2025-01-27T16:15:21Z",
-  "decisions": [
-   "Review the full FIP proposal and discussion linked in the title.",
-   "Feedback and questions encouraged in the FIP discussion thread.",
-   "Appendix available detailing fee structure rationale.",
-   "Continue F3 testing on Butterfly network.",
-   "Monitor onboarding fees FIP progress toward Last Call.",
-   "Implementation teams to finalize code freeze timeline.",
-   "Continue gathering feedback on the structure and purpose of Core Devs.",
-   "Implement a structured meeting format for FIP discussions.",
-   "Clarify public documentation on the distinctions between Core Devs and the Implementers Working Group."
+  "agenda_by": "luckyparadise",
+  "agenda_comments": [
+   {
+    "by": "BigLep",
+    "date": "2025-01-31",
+    "url": "https://github.com/filecoin-project/core-devs/issues/188#issuecomment-2628498175"
+   },
+   {
+    "by": "BigLep",
+    "date": "2025-02-05",
+    "url": "https://github.com/filecoin-project/core-devs/issues/188#issuecomment-2637869678"
+   },
+   {
+    "by": "luckyparadise",
+    "date": "2025-02-05",
+    "url": "https://github.com/filecoin-project/core-devs/issues/188#issuecomment-2638016983"
+   }
   ]
  },
  {
@@ -98,43 +95,31 @@
   "recording_url": "https://youtu.be/ClAIBm_iZJw",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/190",
   "agenda_created": "2025-03-03T15:21:01Z",
-  "decisions": [
-   "Last Call extended until Tuesday to allow for additional feedback.",
-   "Governance team to review pushback and determine if consensus is met.",
-   "Potential Core Devs meeting next week to finalize the decision-making process.",
-   "Final decision framework:",
-   "If objections persist, governance may reject the FIP or make further refinements.",
-   "If broad acceptance is reached, proceed with implementation."
-  ]
+  "agenda_by": "luckyparadise",
+  "agenda_comments": []
  },
  {
   "n": 79,
   "date": "2025-03-13",
   "notes_url": "https://github.com/filecoin-project/core-devs/blob/master/Core%20Dev%20Meetings/Meeting%200079.md",
   "recording_url": "https://youtu.be/Vr6QfkFpNRA",
-  "agenda_created": "",
-  "decisions": [
-   "Code freeze for NV25 begins tomorrow, including the revised FIP-100.",
-   "Final documentation updates in progress to reflect new compromise parameters.",
-   "Review Committee recruitment to begin, with an open call for participants.",
-   "Monitoring dashboards & reporting structures to be developed for ongoing assessment."
-  ]
+  "agenda_created": ""
  },
  {
   "n": 80,
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/195",
   "agenda_created": "2025-05-01T15:45:36Z",
+  "agenda_by": "Tanisha-fil",
   "date": "2025-05-02",
-  "_why": "Not in the README table; date from agenda issue #195",
-  "decisions": []
+  "agenda_comments": []
  },
  {
   "n": 81,
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/197",
   "agenda_created": "2025-06-05T08:17:51Z",
+  "agenda_by": "Tanisha-fil",
   "date": "2025-06-05",
-  "_why": "Not in the README table; date from agenda issue #197",
-  "decisions": []
+  "agenda_comments": []
  },
  {
   "n": 82,
@@ -143,12 +128,23 @@
   "recording_url": "https://danny.spesh.com/video/coredevs-2025-08-07/GMT20250807-150442_Recording_1790x920.mp4",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/199",
   "agenda_created": "2025-08-05T09:05:01Z",
-  "decisions": [
-   "[ ] FIP-0064 author presentation at next Core Devs",
-   "[ ] Two-week community feedback window on NV27 plan",
-   "[ ] Publish FIP100 committee charter",
-   "[ ] Continue pushing FIP-0109 through editor review",
-   "The upgrade timeline is tight but achievable with the current scope. We’re prioritizing correctness over cramming in features."
+  "agenda_by": "Tanisha-fil",
+  "agenda_comments": [
+   {
+    "by": "BigLep",
+    "date": "2025-08-11",
+    "url": "https://github.com/filecoin-project/core-devs/issues/199#issuecomment-3175280853"
+   },
+   {
+    "by": "Tanisha-fil",
+    "date": "2025-08-14",
+    "url": "https://github.com/filecoin-project/core-devs/issues/199#issuecomment-3188000320"
+   },
+   {
+    "by": "BigLep",
+    "date": "2025-08-14",
+    "url": "https://github.com/filecoin-project/core-devs/issues/199#issuecomment-3190223340"
+   }
   ]
  },
  {
@@ -158,35 +154,8 @@
   "recording_url": "https://fil-org.zoom.us/rec/share/pPkLyzSELAKgaGLMZweInyZ3E06o27PCIbAs-jeErM27ZfNWWZbv-VYiNSTB1wFP.qC9jlqnjUCoqNmRW",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/202",
   "agenda_created": "2025-09-04T14:43:56Z",
-  "decisions": [
-   "Multiple FIPs successfully moved from Last Call → Accepted",
-   "FIP 0105 - Moved to Accepted after Last Call ended on August 4th",
-   "FIP 0103 - Moved to Accepted after Last Call ended on August 6th",
-   "FIP 0106 - Moved to Accepted after Last Call ended on August 6th",
-   "FIP 0107 - Moved to Accepted after Last Call ended on August 15th",
-   "FIP 0077 - Moved to Accepted",
-   "Announcements posted across Lobby, #Fil-fips, and Core Devs channels",
-   "These FIPs are now being prepared for NV27 integration",
-   "🟢 FIP-0105: Add BLS12-381 precompiles to FEVM- enable fast BLS-sig verification/aggregation, improve Ethereum compatibility and unlocks advanced cryptographic u",
-   "🟢 FIP-0077: Add deposit requirement for new miner creation - adds 5 FIL deposit for creating new miners; spam prevention.",
-   "🟢 FRC-0108: F3-compatible snapshots - standardizes format for F3 snapshots. Removes need to sync whole F3 certificate chain",
-   "🟢 FIP-0109: Smart Contract Notifications for Direct Data Onboarding - Enables DDO-related smart contract notifications",
-   "🟢 FIP-0101: Remove ProveCommitAggregate method - removes derecated method.",
-   "🟢 FIP-0103: Remove ExtendSectorExpiration method - removes deprecated method.",
-   "🟢 FIP-0106: Remove ProveReplicaUpdates method - removes deprecated method.",
-   "Selected: Golden Week (aligned with timing)",
-   "Alternatives Considered: Planetary conventions, Argentina-based names",
-   "Timeline Safety: Upgrade completes ~1 week before China’s Golden Week",
-   "Code Freeze: Delayed Friday → Tuesday (due to Monday public holiday)",
-   "Actor Code Trees: Completed Tuesday (vs. original Friday target)",
-   "Reason: Extra time needed to finalize FIP77 consensus",
-   "FIP100 Committee: Resolve comments + publish charter",
-   "FIP Lifecycle: Continue discussions on proposed improvements",
-   "Engagement push: Social media campaign for poll",
-   "FIP64 deep dive: Author presentation + Q&A",
-   "Three FIPs discussion: consensus-building (2 draft, 1 discussion)",
-   "Continued transparency with real-time updates"
-  ]
+  "agenda_by": "Tanisha-fil",
+  "agenda_comments": []
  },
  {
   "n": 84,
@@ -195,11 +164,12 @@
   "recording_url": "https://fil-org.zoom.us/rec/share/pPkLyzSELAKgaGLMZweInyZ3E06o27PCIbAs-jeErM27ZfNWWZbv-VYiNSTB1wFP.qC9jlqnjUCoqNmRW",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/204",
   "agenda_created": "2025-10-02T07:55:45Z",
+  "agenda_by": "Tanisha-fil",
   "decisions": [
    "FIPs moved from Accepted to Final after NV27",
    "New Core Devs schedule proposed: right after the Implementers' Call"
   ],
-  "_why": "Notes use agenda-style headings; decisions read by hand"
+  "agenda_comments": []
  },
  {
   "n": 85,
@@ -208,12 +178,24 @@
   "recording_url": "https://fil-org.zoom.us/rec/share/pPkLyzSELAKgaGLMZweInyZ3E06o27PCIbAs-jeErM27ZfNWWZbv-VYiNSTB1wFP.qC9jlqnjUCoqNmRW",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/208",
   "agenda_created": "2025-11-06T20:41:54Z",
+  "agenda_by": "Tanisha-fil",
   "decisions": [
    "FIP-0077 to move to Withdrawn (author unavailable)",
    "New cadence: Core Devs meets right after the Implementers' Call",
    "Housekeeping from #84 actioned: Core Devs list cleaned up, open issues closed"
   ],
-  "_why": "Notes use agenda-style headings; decisions read by hand"
+  "agenda_comments": [
+   {
+    "by": "BigLep",
+    "date": "2025-11-07",
+    "url": "https://github.com/filecoin-project/core-devs/issues/208#issuecomment-3500851804"
+   },
+   {
+    "by": "Tanisha-fil",
+    "date": "2025-11-07",
+    "url": "https://github.com/filecoin-project/core-devs/issues/208#issuecomment-3502025617"
+   }
+  ]
  },
  {
   "n": 86,
@@ -222,6 +204,7 @@
   "recording_url": "https://fil-org.zoom.us/rec/share/EYiq_NZTVuhIKl2X04zevWd9k69CqDHCfVozrOnaSdYAK_fPLxfz0zS25t_b3Q6I.M_VA9oMFTLdseiNG?from=hub",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/211",
   "agenda_created": "2025-12-08T16:15:10Z",
+  "agenda_by": "Tanisha-fil",
   "decisions": [
    "Proceed with FIP-0111 review, with the gas-execution dependency and a security audit",
    "Separate governance approval from delivery expectations",
@@ -230,7 +213,7 @@
    "Review the FIP-100 committee charter PR",
    "Run Constellation governance interviews"
   ],
-  "_why": "\"Decisions (Net)\" and \"Immediate Actions\" sections are plain text, not headings"
+  "agenda_comments": []
  },
  {
   "n": 87,
@@ -239,12 +222,8 @@
   "recording_url": "https://us02web.zoom.us/rec/play/JPSHL8bBqxUJh5IyDK5PwVGDwxt13qU8lsQoHjW7mWNJeA0QgFNqtm1zabJZXiChTc39IW_qOib3Sut9.VyLf9Xwm5Q-dB5O1?eagerLoadZvaPages=sidemenu.billing.plan_management&accessLevel=meeting&canPlayFromShare=true&from=share_recording_detail&continueMode=true&oldStyle=true&iet=M8_7qsJ8vDrSR5Dgod02GR_hcoZRoizdbT0TkJoSEUU.AG.Lv0-rcbyX71zqrPs1fe_OI5kMG_rpYe9eraF_IelYkG-c_cF560n9CnbXI-qkKgTgvqSSTRQz63ILQj6Pj6fwFSt09G9xtK7K174xX481BISD3ISArf0hD72.HIwpE9-9Ae_QrFCYiDQk1w.F4btu5kzWHhUAUko&componentName=rec-play&originRequestUrl=https%3A%2F%2Fus02web.zoom.us%2Frec%2Fshare%2FrTX1UwVUCcZd1nTwOG5Hmm45F3qmU00EUYTPfnQkFzJOUko5OZZIHLf1Ne4XHAxf.tOmlt0yUoX56XSf7%3Fiet%3DM8_7qsJ8vDrSR5Dgod02GR_hcoZRoizdbT0TkJoSEUU.AG.Lv0-rcbyX71zqrPs1fe_OI5kMG_rpYe9eraF_IelYkG-c_cF560n9CnbXI-qkKgTgvqSSTRQz63ILQj6Pj6fwFSt09G9xtK7K174xX481BISD3ISArf0hD72.HIwpE9-9Ae_QrFCYiDQk1w.F4btu5kzWHhUAUko",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/212",
   "agenda_created": "2026-01-16T17:59:43Z",
-  "decisions": [
-   "Move sector status FIP toward Last Call",
-   "Include it in NV28 pipeline (no objections)",
-   "Track NV28 inputs early, even pre-FIP",
-   "Push governance transparency (tracker + FIP-100)"
-  ]
+  "agenda_by": "Tanisha-fil",
+  "agenda_comments": []
  },
  {
   "n": 88,
@@ -253,18 +232,28 @@
   "recording_url": "https://us02web.zoom.us/rec/play/y7rKDYBb-6PekjNU-WMwr1MWV29Kqpe-OYqMoQmDkD_fFgF6AvVkm7DzGx8-5szXYQMsbXQ37b7Ax8QG.qdg0hhcSHzcTOa1c?eagerLoadZvaPages=sidemenu.billing.plan_management&accessLevel=meeting&canPlayFromShare=true&from=share_recording_detail&continueMode=true&oldStyle=true&iet=gVeA2hmQeLqlW3lDY8h_jnwX494QbuopRGcltvPFg1M.AG.Z0OxU_sC2llwf1ZuecYHPOMAfYYSrcMBzbzzk5NKma1tsyHHUW7P_4po6l22WQBwhZq0mMDa-j4A038_SfFT-EQ9r7zez4vJSapZ260KZtZ8T0MO3EGZ3JiC.Gy9HXjzoz6apc6UyTeBzzQ.eS34Z1qnhZ5HnGG0&componentName=rec-play&originRequestUrl=https%3A%2F%2Fus02web.zoom.us%2Frec%2Fshare%2FcqqpX677Sx49M_F9MRizQCIy8kUx9O0r5XN8Ipc1dnR7baUs0gQkGVN0KrpC0Fy9.h1TXMmU-T5NsABSH%3Fiet%3DgVeA2hmQeLqlW3lDY8h_jnwX494QbuopRGcltvPFg1M.AG.Z0OxU_sC2llwf1ZuecYHPOMAfYYSrcMBzbzzk5NKma1tsyHHUW7P_4po6l22WQBwhZq0mMDa-j4A038_SfFT-EQ9r7zez4vJSapZ260KZtZ8T0MO3EGZ3JiC.Gy9HXjzoz6apc6UyTeBzzQ.eS34Z1qnhZ5HnGG0",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/213",
   "agenda_created": "2026-02-18T22:09:13Z",
-  "decisions": [
-   "Better congestion detection",
-   "More accurate fee adjustment",
-   "Increased fee burn → reduced inflation",
-   "FIP-107 / Sealer ID → likely deferred (again)",
-   "F3 calibration improvements → not a priority",
-   "Fork signaling → useful but not upgrade-driving",
-   "Move FIP-112 → Last Call immediately",
-   "Push FIP-113 / 114 toward inclusion",
-   "Continue deep review on FIP-115 (base fee change)",
-   "Defer FIP-107 / Sealer ID (pending capacity)",
-   "Treat NV28 as capacity-constrained upgrade"
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": [
+   {
+    "by": "wjmelements",
+    "date": "2026-02-18",
+    "url": "https://github.com/filecoin-project/core-devs/issues/213#issuecomment-3923887554"
+   },
+   {
+    "by": "ThatGuyLLC",
+    "date": "2026-02-19",
+    "url": "https://github.com/filecoin-project/core-devs/issues/213#issuecomment-3927118104"
+   },
+   {
+    "by": "ThatGuyLLC",
+    "date": "2026-02-23",
+    "url": "https://github.com/filecoin-project/core-devs/issues/213#issuecomment-3946118125"
+   },
+   {
+    "by": "ThatGuyLLC",
+    "date": "2026-02-24",
+    "url": "https://github.com/filecoin-project/core-devs/issues/213#issuecomment-3953205433"
+   }
   ]
  },
  {
@@ -274,28 +263,8 @@
   "recording_url": "https://us02web.zoom.us/rec/play/-oP7WTgbAZlCz0F9KD5p2hshI6gSJ-xVy1utTJQ4ZcT1dOoBWEZcXuiuzRAG4Q3mG5S7l-UYGiLbX2OP.JENSD19Rfuz2_v6Q?eagerLoadZvaPages=sidemenu.billing.plan_management&accessLevel=meeting&canPlayFromShare=true&from=share_recording_detail&continueMode=true&oldStyle=true&iet=79jyVeSE_Byp6W9T9pte84aFoCFWW-9Zt_G814ymYVg.AG.Q8XfiSPfbubTBeywlI2s6VnBuhwPoPv9lMiVTPAAoixtMK8y-k4QkPoL2sg0dKump8B3dkhO2_zc5qYzZVCgm78XxDORJB1TrWf4T1uZVQldMr08UTeV6TGK.d38ZE6COOx1zaKnkerf13Q.rKrHivx5H8jcAkYw&componentName=rec-play&originRequestUrl=https%3A%2F%2Fus02web.zoom.us%2Frec%2Fshare%2FxnJUMwVnfbqYWzK7zh0-rN3_89Fc0TOCvaaiMVaflTQKPNUZ2SE8FHcjLtvLjmB8.rjN3dltAuJ1fFWiz%3Fiet%3D79jyVeSE_Byp6W9T9pte84aFoCFWW-9Zt_G814ymYVg.AG.Q8XfiSPfbubTBeywlI2s6VnBuhwPoPv9lMiVTPAAoixtMK8y-k4QkPoL2sg0dKump8B3dkhO2_zc5qYzZVCgm78XxDORJB1TrWf4T1uZVQldMr08UTeV6TGK.d38ZE6COOx1zaKnkerf13Q.rKrHivx5H8jcAkYw",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/214",
   "agenda_created": "2026-03-10T18:28:37Z",
-  "decisions": [
-   "FIP-112",
-   "FIP-113 / 114",
-   "FIP-115 (pending validation)",
-   "FIP-107 / Sealer ID → deferred (bandwidth constraints)",
-   "FIP-86 → low priority",
-   "F3 enhancements → not upgrade drivers",
-   "Only include:",
-   "Fully owned implementations",
-   "Realistic delivery candidates",
-   "Do NOT implement exponential backoff cap",
-   "Introduces additional risk",
-   "Does not solve current issue",
-   "Resolve data tracking at source",
-   "Finalize before broader community release",
-   "Advance FIP-112 → Accepted (pending no objections)",
-   "Move FIP-113 / 114 → Last Call",
-   "Push FIP-115 → Draft → Last Call (with validation)",
-   "Lock NV28 scope to realistic, owned items",
-   "Drop exponential backoff proposal (F3)",
-   "Target late May upgrade window"
-  ]
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": []
  },
  {
   "n": 90,
@@ -304,17 +273,23 @@
   "recording_url": "https://fil-org.zoom.us/rec/share/hAREKeKJ62TJuej30Y4f3tevuJCDWrZ9B5jj7UifYhNk_uU72Je6HUsPzgwSdRmX.daANrytLzZEgSHsQ",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/215",
   "agenda_created": "2026-04-08T12:21:09Z",
-  "decisions": [
-   "Go / No-Go for NV28 by end of week",
-   "Code Freeze (Actors): April 17",
-   "Lotus RC (Calibnet): Week of April 20",
-   "Calibnet Upgrade: Week of April 27",
-   "Mainnet Upgrade: End of May",
-   "Confirm FIP-112–114 as finalized scope",
-   "Hold FIP-115 decision pending technical validation",
-   "Lock NV28 timeline (April → May rollout)",
-   "Begin serious discussion on post-Fill+ incentive model",
-   "Push governance transparency via dashboard iteration"
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": [
+   {
+    "by": "willscott",
+    "date": "2026-04-08",
+    "url": "https://github.com/filecoin-project/core-devs/issues/215#issuecomment-4207732388"
+   },
+   {
+    "by": "ThatGuyLLC",
+    "date": "2026-04-08",
+    "url": "https://github.com/filecoin-project/core-devs/issues/215#issuecomment-4207769640"
+   },
+   {
+    "by": "ThatGuyLLC",
+    "date": "2026-04-14",
+    "url": "https://github.com/filecoin-project/core-devs/issues/215#issuecomment-4245764360"
+   }
   ]
  },
  {
@@ -324,12 +299,18 @@
   "recording_url": "https://fil-org.zoom.us/s/81113254352?pwd=gJ7LlkvVf0oh7SbPX5lbUWeiZ8hEyk.1&jst=2#success",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/220",
   "agenda_created": "2026-05-18T12:29:23Z",
-  "decisions": [
-   "Confirm all FIPs (112–115) in Accepted status pending final migration",
-   "Proceed with May 27 mainnet upgrade pending ChainSafe confirmation",
-   "Encryption envelope discussion to continue; comms push for implementers/testers",
-   "Log operation repricing flagged for CoreDevs92 agenda",
-   "Retrospective to be scheduled post-upgrade"
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": [
+   {
+    "by": "BigLep",
+    "date": "2026-05-19",
+    "url": "https://github.com/filecoin-project/core-devs/issues/220#issuecomment-4488487923"
+   },
+   {
+    "by": "ThatGuyLLC",
+    "date": "2026-05-19",
+    "url": "https://github.com/filecoin-project/core-devs/issues/220#issuecomment-4488515355"
+   }
   ]
  },
  {
@@ -339,19 +320,8 @@
   "recording_url": "https://inbrowser.link/ipfs/bafybeifevi62n7gd4jnbjuhpggo2o7xfkvki5yqcybim2nd5sid2yzzscq",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/222",
   "agenda_created": "2026-06-19T13:48:55Z",
-  "decisions": [
-   "Christian will take the discussion notes into the next implementers discussion with Orion.",
-   "Christian will share a memo drafted with Jenny.",
-   "The topic is expected to be discussed on the next call, pending higher-priority items.",
-   "Proceed with further discussion of miner state cleanup in the implementers context.",
-   "Treat miner state cleanup as likely requiring FIP-level coordination because it changes protocol behavior and requires implementation alignment.",
-   "Solstice FIP PR should include preferred options for key open technical questions before formal review.",
-   "Continue with implementer testing once the Solstice FIP PR is opened.",
-   "Update the network upgrade checklist for NV29 to include manual outreach and acknowledgement from critical infrastructure parties.",
-   "Explore faster and more reliable proof parameter distribution for Butterfly and Lotus workflows.",
-   "Continue FIP-100 dashboard follow-up with the committee in July.",
-   "Move forward with Core Devs refactoring discussion on a future call."
-  ]
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": []
  },
  {
   "n": 93,
@@ -360,16 +330,8 @@
   "recording_url": "https://inbrowser.link/ipfs/bafybeieyhybi5lagwexojkysfm5bd3dbs2hg3hkvi4pun57x6a6ho7ruyi",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/223",
   "agenda_created": "2026-07-30T13:38:07Z",
-  "decisions": [
-   "A pull request will be opened to move FIP-0118 into Last Call. Participants were asked to review the proposal and raise any remaining questions.",
-   "A pull request will be opened to move FIP-0118 into Last Call.",
-   "FIP-0117 requires additional clarification from its author before further progression.",
-   "The JSON-RPC HTTP Conventions FRC remains under review.",
-   "FIT drafts are still required for the Encryption Envelope and ClearState Simplification proposals.",
-   "NV29 will remain narrowly scoped, with FIP-0118 as the primary proposal.",
-   "The final NV29 Mainnet date must account for Golden Week and Asia-Pacific contributor availability.",
-   "Deferred proposals and FIP debt will be considered for NV30."
-  ]
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": []
  },
  {
   "n": 94,
@@ -378,22 +340,8 @@
   "recording_url": "https://inbrowser.link/ipfs/bafybeihhmnkp7p7msk3ppbwg46xmzkox24ar7zq2ug3ykjzrxoe6fge4sm",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/225",
   "agenda_created": "2026-08-19T14:34:32Z",
-  "decisions": [
-   "Stake-Weighted F3 Finality remains in Ideation.",
-   "No formal decision was made to advance the proposal into Draft or include it in a specific network upgrade.",
-   "Additional modeling and parameterization are required around locking periods, participation targets, cold-start behavior, yield, delegation, and funding.",
-   "FIP-0118 remains in Last Call and scoped for NV29.",
-   "FIP-0117 and FRC-0116 remain in Draft.",
-   "Filecoin Encryption Envelope and ClearState Simplification remain in discussion.",
-   "Stake-Weighted F3 Finality remains in Ideation.",
-   "No decision was made to advance Stake-Weighted F3 Finality into Draft or assign it to a network upgrade.",
-   "A minimum FIL locking period will be required but remains to be parameterized.",
-   "Participants could begin receiving F3 rewards before the target security threshold is reached.",
-   "Additional modeling is required around the approximately 80 million FIL target, cold-start behavior, yield, and participation.",
-   "Delegated staking and staking pools are expected to be potential participation models.",
-   "A stair-step approach to the participation target was raised for further consideration.",
-   "The mining reserve was identified as Hannah's preferred funding approach, but no formal funding decision was made."
-  ]
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": []
  },
  {
   "n": 95,
@@ -402,44 +350,8 @@
   "recording_url": "https://inbrowser.link/ipfs/bafybeiayduo67x6s5msgjkpw62izbxr5mqjrktmohpjctqgrtazbifv3oy",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/229",
   "agenda_created": "2026-10-27T11:34:49Z",
-  "decisions": [
-   "No final implementation decisions were made regarding the four deferred items.",
-   "Christian will bring the outstanding questions to the next Filecoin Implementers call to obtain engineering estimates, confirm ownership, and determine which pr",
-   "FIP-0119 remains a potential candidate for NV30.",
-   "No final inclusion decision or implementation estimate was confirmed.",
-   "Further clarification is needed regarding storage provider flexibility and tooling requirements.",
-   "FIP-0117 remains under review as a potential NV30 candidate.",
-   "Outstanding author feedback and implementation readiness must be addressed before confirming inclusion.",
-   "The proposal remains in Discussion.",
-   "Christian will follow up with Rod regarding existing usage and work toward a formal proposal.",
-   "Implementation ownership and potential NV30 inclusion will be discussed with implementers.",
-   "FRC-0120 remains under consideration and requires further implementation coordination.",
-   "No formal NV30 inclusion decision was made.",
-   "ClearState Simplification remains in Discussion.",
-   "Further engagement is required to determine whether the proposal should advance or be included in a future network upgrade.",
-   "The next Filecoin Implementers call, expected Tuesday, November 3, will be used to:",
-   "Confirm missing T-shirt sizes.",
-   "Review deferred proposals.",
-   "Identify engineering ownership and outstanding dependencies.",
-   "Evaluate new proposals for potential inclusion.",
-   "Begin narrowing the NV30 scope and implementation timeline.",
-   "The community was encouraged to provide feedback through the public Core Devs network upgrade planning discussion.",
-   "NV29 Solstice, including FIP-0118, has been completed successfully.",
-   "NV30 planning will prioritize reviewing the deferred backlog and assessing newer proposals.",
-   "FIP-0107 requires confirmation of Venus implementation requirements and engineering capacity.",
-   "Fork Signaling Repurposing requires a decision on formalizing an FRC versus implementing a client-level change.",
-   "Sealer ID requires a confirmed engineering estimate and a decision on re-scoping, deferral, or withdrawal.",
-   "F3 Calibration remains dependent on technical readiness and is estimated as a Large effort.",
-   "FIP-0119 remains a potential NV30 candidate, with outstanding questions regarding tooling and storage provider flexibility.",
-   "FIP-0117 remains in Draft, with previous questions awaiting further author engagement.",
-   "FIP-0117 and FIP-0119 were identified as complementary proposals that could contribute to a substantial NV30 upgrade.",
-   "Removal of the Built-in Payment Channel Actor remains in Discussion and requires validation of existing usage and a formal FIP draft.",
-   "FRC-0120 remains under consideration for further implementation work.",
-   "ClearState Simplification remains in Discussion, with recurring versus ad hoc cleanup unresolved.",
-   "Final NV30 scope will be determined through the governance process and engineering feasibility review.",
-   "No formal NV30 code freeze or mainnet activation date was established.",
-   "The next Filecoin Implementers call will serve as the primary forum for confirming estimates, ownership, and preliminary scheduling."
-  ]
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": []
  },
  {
   "n": 96,
@@ -448,28 +360,7 @@
   "recording_url": "https://inbrowser.link/ipfs/bafybeihm4wpk4lxvajhfyjc5r66zoqrukxjjkgv2glbv7tsi7i7iuki5ie",
   "agenda_url": "https://github.com/filecoin-project/core-devs/issues/230",
   "agenda_created": "2026-11-24T13:23:27Z",
-  "decisions": [
-   "FIP-0119 is Accepted and in scope for NV30.",
-   "FIP-0121 remains in Last Call, ending the first week of December, and is in scope for NV30.",
-   "FIP-0122 remains in Last Call, ending the first week of December. It is in scope for NV30 but could be dropped if implementation is not ready.",
-   "A PR will be opened to move FIP-0123 to Last Call, as the proposal has addressed its key considerations.",
-   "The FIP and its implementation are treated separately. If the implementation is not merged and reviewed by the cutoff, it will be dropped from NV30. Inclusion w",
-   "FIP-0124 will be held and will not be pushed to Last Call at this time.",
-   "Participants can raise flags if it becomes more important before the cutoff.",
-   "Drop-slate is expected to be deferred.",
-   "The preliminary timeline stands, pending confirmation at the next Implementers call.",
-   "There was agreement that no risky upgrades should be scheduled immediately before the holidays. The question of moving Calibnet earlier will be raised with impl",
-   "FIP-0119 is Accepted and in scope for NV30.",
-   "FIP-0121 remains in Last Call, ending the first week of December, and is in scope for NV30. F081 has been added to the removal list.",
-   "FIP-0122 remains in Last Call, ending the first week of December. It is in scope for NV30 but may be dropped if implementation is not ready.",
-   "FIP-0123 will be moved to Last Call. NV30 inclusion depends on implementation and review by the December 11 cutoff.",
-   "FIP-0124 will be held and not moved to Last Call at this time.",
-   "Drop-slate is expected to be deferred, with no draft FIP submitted.",
-   "FIPs that miss the cutoff will be deferred from NV30 but continue through the governance process.",
-   "The scope cutoff for NV30 is December 11, 2026.",
-   "The preliminary timeline targets a Calibnet upgrade around January 4, 2027, and a mainnet upgrade by the end of January 2027, ahead of Chinese New Year.",
-   "No risky network upgrades will be scheduled immediately before the holidays.",
-   "Final timeline commitments will be confirmed at the next Filecoin Implementers call."
-  ]
+  "agenda_by": "ThatGuyLLC",
+  "agenda_comments": []
  }
 ]
