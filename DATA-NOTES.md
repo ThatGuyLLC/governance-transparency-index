@@ -28,7 +28,7 @@ The index is the weighted sum of the four categories. The headline also shows a 
 
 - A month with a call earns the agenda, recording and decision points from that call.
 - A month without a call earns the agenda point if the next call's agenda was posted that month.
-- When a call is cancelled or not scheduled, Core Devs is left out of that month and the other weights are rescaled, so the month isn't marked down for it. The reason is recorded in `data/manual.json` (`excluded`). This currently covers September 2026 (cancelled) and December 2026 (holidays).
+- When a call is cancelled or not scheduled, Core Devs is left out of that month and the other weights are rescaled, so the month isn't marked down for it. The reason is recorded in `data/manual.json` (`excluded`). This currently covers April 2025 (slot cancelled during the governance handover), July 2025 (skipped for the US holiday with no agenda topics), September 2026 (cancelled) and December 2026 (holidays); each is recorded in #fil-core-devs.
 
 ## Files and refreshing
 
