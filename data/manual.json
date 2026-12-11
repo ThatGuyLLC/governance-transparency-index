@@ -1,0 +1,262 @@
+{
+ "_about": "Items GitHub can't see, merged into the score by generate_governance_index.py. Every entry needs a public link where one exists; Slack explainers link to the FIP they explain.",
+ "meetings": {
+  "74": {
+   "date": "2024-09-06",
+   "_why": "README lists 'August 6, 2024'; the agenda issue (#178) was opened Aug 19 for the Sep 6 call"
+  },
+  "80": {
+   "date": "2025-05-02",
+   "_why": "Not in the README table; date from agenda issue #195"
+  },
+  "81": {
+   "date": "2025-06-05",
+   "_why": "Not in the README table; date from agenda issue #197"
+  },
+  "84": {
+   "decisions": [
+    "FIPs moved from Accepted to Final after NV27",
+    "New Core Devs schedule proposed: right after the Implementers' Call"
+   ],
+   "_why": "Notes use agenda-style headings; decisions read by hand"
+  },
+  "85": {
+   "decisions": [
+    "FIP-0077 to move to Withdrawn (author unavailable)",
+    "New cadence: Core Devs meets right after the Implementers' Call",
+    "Housekeeping from #84 actioned: Core Devs list cleaned up, open issues closed"
+   ],
+   "_why": "Notes use agenda-style headings; decisions read by hand"
+  },
+  "86": {
+   "decisions": [
+    "Proceed with FIP-0111 review, with the gas-execution dependency and a security audit",
+    "Separate governance approval from delivery expectations",
+    "Use an incremental NV28 strategy (unblock first)",
+    "Stabilize F3 immediately, optimize later",
+    "Review the FIP-100 committee charter PR",
+    "Run Constellation governance interviews"
+   ],
+   "_why": "\"Decisions (Net)\" and \"Immediate Actions\" sections are plain text, not headings"
+  }
+ },
+ "excluded": {
+  "2026-09": {
+   "core_devs": "Core Devs call cancelled in September"
+  },
+  "2026-12": {
+   "core_devs": "No Core Devs call scheduled in December (holidays)"
+  }
+ },
+ "partial": {
+  "2026-12": "scored through Dec 11, 2026"
+ },
+ "public_blogs": [
+  {
+   "title": "Fresh From FF: Early August, 2024 (FIP-0086 Last Call)",
+   "url": "https://fil.org/blog/fresh-from-ff-early-august-2024",
+   "date": "2024-08-01"
+  },
+  {
+   "title": "Fresh From FF: Mid-August (FIP-0093 one-pager)",
+   "url": "https://fil.org/blog/fresh-from-ff-mid-august",
+   "date": "2024-08-15"
+  },
+  {
+   "title": "Fresh From FF: Early September, 2024 (NV24 timeline)",
+   "url": "https://fil.org/blog/fresh-from-ff-early-september-2024",
+   "date": "2024-09-03"
+  },
+  {
+   "title": "Fresh From FF: October, 2024",
+   "url": "https://fil.org/blog/fresh-from-ff-october-2024",
+   "date": "2024-10-01"
+  },
+  {
+   "title": "Fresh From FF: November, 2024",
+   "url": "https://fil.org/blog/fresh-from-ff-november-2024",
+   "date": "2024-11-04"
+  },
+  {
+   "title": "Announcing the Filecoin NV24 Tuk Tuk Upgrade",
+   "url": "https://fil.org/blog/announcing-the-filecoin-nv24-tuk-tuk-upgrade-enhancing-filecoin-s-efficiency",
+   "date": "2024-11-20"
+  },
+  {
+   "title": "Filecoin Foundation 2024 Annual Report (governance section)",
+   "url": "https://fil.org/blog",
+   "date": "2025-01-13"
+  },
+  {
+   "title": "Fresh From FF: February, 2025",
+   "url": "https://fil.org/blog/fresh-from-ff-february-2025",
+   "date": "2025-02-03"
+  },
+  {
+   "title": "Fresh From FF: March, 2025 (100 FIPs milestone)",
+   "url": "https://fil.org/blog/fresh-from-ff-march-2025",
+   "date": "2025-03-03"
+  },
+  {
+   "title": "The Upload: Your Sneak Peek into the NV25 Upgrade",
+   "url": "https://upload.fil.org/t/Upgrades",
+   "date": "2025-03-31"
+  },
+  {
+   "title": "Fresh From FF: April, 2025",
+   "url": "https://fil.org/blog/fresh-from-ff-april-2025",
+   "date": "2025-04-01"
+  },
+  {
+   "title": "Filecoin's NV25 Teep Network Upgrade is Here",
+   "url": "https://filecoin.io/blog/filecoins-nv25-teep-network-upgrade-is-here",
+   "date": "2025-04-15"
+  },
+  {
+   "title": "Filecoin Foundation Quarterly Update: April, 2025",
+   "url": "https://fil.org/blog/filecoin-foundation-quarterly-update-april-2025",
+   "date": "2025-04-21"
+  },
+  {
+   "title": "Fresh From FF: May, 2025",
+   "url": "https://fil.org/blog/fresh-from-ff-may-2025",
+   "date": "2025-05-05"
+  },
+  {
+   "title": "FIL Dev Summit 6 Toronto: Takeaways and Next Steps",
+   "url": "https://filecoin.io/blog/fil-dev-summit-6-toronto-takeaways-and-next-steps",
+   "date": "2025-05-28"
+  },
+  {
+   "title": "Fresh From FF: June, 2025 (FIP pipeline)",
+   "url": "https://fil.org/blog/fresh-from-ff-june-2025",
+   "date": "2025-06-03"
+  },
+  {
+   "title": "Fresh From FF: July, 2025 (FIP updates)",
+   "url": "https://fil.org/blog/fresh-from-ff-july-2025",
+   "date": "2025-07-02"
+  },
+  {
+   "title": "Filecoin News 113: Network Version 26 is live",
+   "url": "https://filecoin.io/blog/filecoin-news-113",
+   "date": "2025-07-22"
+  },
+  {
+   "title": "Fresh From FF: September, 2025 (NV27 FIPs)",
+   "url": "https://fil.org/blog/fresh-from-ff-september-2025",
+   "date": "2025-09-04"
+  },
+  {
+   "title": "Announcing the Filecoin Network v27 Golden Week Upgrade",
+   "url": "https://fil.org/blog/announcing-the-filecoin-network-v27-golden-week-upgrade",
+   "date": "2025-09-25"
+  },
+  {
+   "title": "Fresh From FF: December, 2025 edition",
+   "url": "https://fil.org/blog/fresh-from-ff-december-2025",
+   "date": "2025-11-06"
+  },
+  {
+   "title": "Help Us Shape a New Era of Filecoin Governance",
+   "url": "https://fil.org/blog/help-us-shape-a-new-era-of-filecoin-governance",
+   "date": "2025-11-07"
+  },
+  {
+   "title": "Navigating the Future of Filecoin Governance: the Constellation Program",
+   "url": "https://fil.org/blog/navigating-the-future-of-filecoin-governance-the-constellation-program",
+   "date": "2025-12-18"
+  },
+  {
+   "title": "Fil+ December 2025 Monthly Update (governance items)",
+   "url": "https://fil.org/filecoin-plus/monthly-updates/december-2025",
+   "date": "2025-12-16"
+  },
+  {
+   "title": "Filecoin in 2025: Year in Review",
+   "url": "https://filecoin.io/blog/posts/filecoin-in-2025-year-in-review/",
+   "date": "2026-01-12"
+  },
+  {
+   "title": "Filecoin News 120 (Constellation Program)",
+   "url": "https://filecoin.io/blog/filecoin-news-120",
+   "date": "2026-01-14"
+  },
+  {
+   "title": "Fil+ January 2026 Monthly Update (governance items)",
+   "url": "https://fil.org/filecoin-plus/monthly-updates/january-2026",
+   "date": "2026-01-20"
+  },
+  {
+   "title": "Filecoin Foundation 2025 Annual Report",
+   "url": "https://fil.org/blog/2025-annual-report",
+   "date": "2026-01-29"
+  },
+  {
+   "title": "The 2026 Filecoin Network Strategy",
+   "url": "https://www.filecoin.io/blog/the-2026-filecoin-network-strategy",
+   "date": "2026-02-21"
+  },
+  {
+   "title": "FIP-0112 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0112.md",
+   "date": "2026-05-10"
+  },
+  {
+   "title": "FIP-0113 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0113.md",
+   "date": "2026-05-10"
+  },
+  {
+   "title": "Filecoin's NV28 Fire Horse Network Upgrade is Here",
+   "url": "https://filecoin.io/blog/filecoins-nv28-fire-horse-network-upgrade-is-here",
+   "date": "2026-05-27"
+  },
+  {
+   "title": "FIP-0114 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0114.md",
+   "date": "2026-06-10"
+  },
+  {
+   "title": "FIP-0115 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0115.md",
+   "date": "2026-06-10"
+  },
+  {
+   "title": "Solstice: Towards a Filecoin Service Economy",
+   "url": "https://filecoin.io/blog/Solstice-Towards-a-Filecoin-Service-Economy",
+   "date": "2026-07-17"
+  },
+  {
+   "title": "New Products and Reward Mechanics Optimize the Filecoin Network for Enterprises and Agents",
+   "url": "https://filecoin.io/blog",
+   "date": "2026-10-15"
+  },
+  {
+   "title": "Solstice: A New Reward Mechanism for the Filecoin Network",
+   "url": "https://www.filecoin.io/community-hub",
+   "date": "2026-10-19"
+  },
+  {
+   "title": "FIP-0119 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0119.md",
+   "date": "2026-11-19"
+  },
+  {
+   "title": "FIP-0122 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0122.md",
+   "date": "2026-12-07"
+  },
+  {
+   "title": "FIP-0121 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0121.md",
+   "date": "2026-12-09"
+  },
+  {
+   "title": "FIP-0123 one-pager (Slack #fil-gov)",
+   "url": "https://github.com/filecoin-project/FIPs/blob/master/FIPS/fip-0123.md",
+   "date": "2026-12-10"
+  }
+ ],
+ "recordings": []
+}

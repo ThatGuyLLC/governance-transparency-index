@@ -15,6 +15,7 @@ weighted sum of the four categories (weights below).
 """
 
 import datetime
+import html
 import json
 import math
 import re
@@ -98,51 +99,39 @@ CATEGORIES = [
 # =============================================================================
 MONTHLY_SCORES = {
     # BEGIN GENERATED
-    "2024-07": {"artifacts": 0.400, "core_devs": 0.167, "comms": 0.333, "github": 0.444},
-    "2024-08": {"artifacts": 0.500, "core_devs": 0.833, "comms": 0.556, "github": 0.556},
-    "2024-09": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.444, "github": 0.667},
-    "2024-10": {"artifacts": 0.600, "core_devs": 0.000, "comms": 0.556, "github": 0.778},
-    "2024-11": {"artifacts": 0.600, "core_devs": 0.833, "comms": 0.556, "github": 0.611},
-    "2024-12": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.444, "github": 0.444},
-    "2025-01": {"artifacts": 0.300, "core_devs": 0.167, "comms": 0.222, "github": 0.389},
-    "2025-02": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.444, "github": 0.611},
-    "2025-03": {"artifacts": 0.500, "core_devs": 0.667, "comms": 0.444, "github": 0.611},
-    "2025-04": {"artifacts": 0.200, "core_devs": 0.000, "comms": 0.111, "github": 0.389},
-    "2025-05": {"artifacts": 0.500, "core_devs": 1.000, "comms": 0.444, "github": 0.778},
-    "2025-06": {"artifacts": 0.500, "core_devs": 1.000, "comms": 0.556, "github": 0.833},
-    "2025-07": {"artifacts": 0.100, "core_devs": 0.000, "comms": 0.222, "github": 0.389},
-    "2025-08": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.667, "github": 0.722},
-    "2025-09": {"artifacts": 0.700, "core_devs": 0.833, "comms": 0.778, "github": 0.722},
-    "2025-10": {"artifacts": 0.600, "core_devs": 0.833, "comms": 0.667, "github": 0.667},
-    "2025-11": {"artifacts": 0.300, "core_devs": 0.667, "comms": 0.444, "github": 0.444},
-    "2025-12": {"artifacts": 0.500, "core_devs": 0.833, "comms": 0.556, "github": 0.611},
-    "2026-01": {"artifacts": 0.300, "core_devs": 0.667, "comms": 0.444, "github": 0.444},
-    "2026-02": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.444, "github": 0.444},
-    "2026-03": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.556, "github": 0.944},
-    "2026-04": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.778, "github": 1.000},
-    "2026-05": {"artifacts": 0.700, "core_devs": 1.000, "comms": 1.000, "github": 0.778},
-    "2026-06": {"artifacts": 0.600, "core_devs": 0.833, "comms": 0.889, "github": 0.667},
-    "2026-07": {"artifacts": 0.000, "core_devs": 0.167, "comms": 0.111, "github": 0.389},
-    "2026-08": {"artifacts": 0.500, "core_devs": 1.000, "comms": 0.000, "github": 0.611},
-    "2026-09": {"artifacts": 0.700, "core_devs": None, "comms": 0.333, "github": 0.444},
-    "2026-10": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.556},
+    "2024-07": {"artifacts": 0.500, "core_devs": 0.167, "comms": 0.333, "github": 0.444},
+    "2024-08": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.556, "github": 0.889},
+    "2024-09": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.556, "github": 0.889},
+    "2024-10": {"artifacts": 0.400, "core_devs": 0.000, "comms": 0.778, "github": 0.444},
+    "2024-11": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.889, "github": 0.611},
+    "2024-12": {"artifacts": 1.000, "core_devs": 1.000, "comms": 0.333, "github": 0.778},
+    "2025-01": {"artifacts": 0.800, "core_devs": 0.167, "comms": 0.333, "github": 0.833},
+    "2025-02": {"artifacts": 0.800, "core_devs": 1.000, "comms": 0.778, "github": 0.778},
+    "2025-03": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.889, "github": 0.556},
+    "2025-04": {"artifacts": 0.700, "core_devs": 0.000, "comms": 1.000, "github": 0.611},
+    "2025-05": {"artifacts": 0.700, "core_devs": 0.167, "comms": 0.222, "github": 0.722},
+    "2025-06": {"artifacts": 0.400, "core_devs": 0.167, "comms": 0.111, "github": 0.722},
+    "2025-07": {"artifacts": 0.600, "core_devs": 0.000, "comms": 0.222, "github": 0.667},
+    "2025-08": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.667, "github": 0.722},
+    "2025-09": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.722},
+    "2025-10": {"artifacts": 0.900, "core_devs": 0.667, "comms": 0.111, "github": 0.778},
+    "2025-11": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.333, "github": 0.667},
+    "2025-12": {"artifacts": 0.300, "core_devs": 1.000, "comms": 0.333, "github": 0.556},
+    "2026-01": {"artifacts": 0.400, "core_devs": 1.000, "comms": 0.444, "github": 0.500},
+    "2026-02": {"artifacts": 0.400, "core_devs": 1.000, "comms": 0.667, "github": 0.500},
+    "2026-03": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.000, "github": 0.778},
+    "2026-04": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.667, "github": 0.778},
+    "2026-05": {"artifacts": 0.400, "core_devs": 1.000, "comms": 1.000, "github": 0.500},
+    "2026-06": {"artifacts": 0.500, "core_devs": 1.000, "comms": 0.222, "github": 0.722},
+    "2026-07": {"artifacts": 0.000, "core_devs": 0.167, "comms": 0.444, "github": 0.389},
+    "2026-08": {"artifacts": 0.400, "core_devs": 1.000, "comms": 0.667, "github": 0.778},
+    "2026-09": {"artifacts": 0.900, "core_devs": None, "comms": 0.444, "github": 0.556},
+    "2026-10": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.667},
     "2026-11": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.333, "github": 0.889},
-    "2026-12": {"artifacts": 0.600, "core_devs": None, "comms": 0.778, "github": 0.278},
+    "2026-12": {"artifacts": 0.600, "core_devs": None, "comms": 0.778, "github": 0.500},
     # END GENERATED
 }
 
-# Core Devs meetings listed in the methodology (meeting, month, agenda issue).
-MEETING_CALENDAR = [
-    ("#73", "Aug 2024", "#178"), ("#74", "Sep 2024", "#181"), ("#75", "Nov 2024", "#186"),
-    ("#76", "Dec 2024", "#188"), ("#77", "Feb 2025", "#190"), ("#78", "Mar 2025", "#192"),
-    ("#80", "May 2025", "#195"), ("#81", "Jun 2025", "#197"), ("#82", "Aug 2025", "#199"),
-    ("#83", "Sep 2025", "#202"), ("#84", "Oct 2025", "#204"), ("#85", "Nov 2025", "#208"),
-    ("#86", "Dec 2025", "#211"), ("#87", "Jan 2026", "#212"), ("#88", "Feb 2026", "#213"),
-    ("#89", "Mar 2026", "#214"), ("#90", "Apr 2026", "#215"), ("#91", "May 2026", "#220"),
-    ("#92", "Jun 2026", "#222"), ("#93", "Aug 2026", "#223"), ("#94", "Aug 2026", "#225"),
-    ("#95", "Oct 2026", "#229"), ("#96", "Nov 2026", "#230"),
-]
-NO_MEETING_MONTHS = ["Jul 2024", "Oct 2024", "Jan 2025", "Apr 2025", "Jul 2025", "Jul 2026", "Sep 2026 (cancelled; excluded)", "Dec 2026 (holidays; excluded)"]
 NOTABLE_EVENTS = [
     ("NV27 mainnet Sep 24, 2025", "2025-09"),
     ("NV28 Fire Horse FIPs accepted", "2026-04"),
@@ -157,8 +146,82 @@ CORE_DEVS_URL = "https://github.com/filecoin-project/core-devs"
 # =============================================================================
 # COMPUTATION
 # =============================================================================
+# Sub-metrics: (key, category, cap, label). Every point is one linked public item.
+SUBMETRICS = [
+    ("charter_updates", "artifacts", 2, "Charter & governance doc updates"),
+    ("gh_announcements", "artifacts", 4, "GitHub announcements"),
+    ("fip_decisions", "artifacts", 4, "FIP status decisions"),
+    ("agendas", "core_devs", 1, "Agenda published before the call"),
+    ("recordings", "core_devs", 1, "Recording published"),
+    ("decisions_ais", "core_devs", 4, "Decisions & action items in the notes"),
+    ("network_updates", "comms", 6, "Governance & upgrade updates on GitHub"),
+    ("public_blogs", "comms", 3, "Blog posts & FIP explainers"),
+    ("issue_updates", "github", 6, "Issues opened or closed"),
+    ("review_comments", "github", 6, "PR reviews & review comments"),
+    ("fip_transitions", "github", 6, "FIP lifecycle transitions"),
+]
+
+
+def _month_range(first, last):
+    y, m = map(int, first.split("-"))
+    out = []
+    while f"{y}-{m:02d}" <= last:
+        out.append(f"{y}-{m:02d}")
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out
+
+
+def build_months():
+    """Score each month from the linked items in data/items.json, data/meetings.json and data/manual.json."""
+    items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
+    meetings = json.loads((ROOT / "data" / "meetings.json").read_text(encoding="utf-8"))
+    manual = json.loads((ROOT / "data" / "manual.json").read_text(encoding="utf-8"))
+    keys = _month_range(min(items), max(items))
+    blogs = {}
+    for b in manual.get("public_blogs", []):
+        blogs.setdefault(b["date"][:7], []).append(b)
+    out = {}
+    for key in keys:
+        got = {k: list(items.get(key, {}).get(k, [])) for k, *_ in SUBMETRICS}
+        got["public_blogs"] = blogs.get(key, [])
+        # Core Devs: the calls held this month; with none, an agenda posted this month for a later call.
+        held = [m for m in meetings if m["date"][:7] == key]
+        core = {"agendas": [], "recordings": [], "decisions_ais": []}
+        for m in held:
+            if m.get("agenda_url") and m.get("agenda_created"):
+                core["agendas"].append({"title": f"Core Devs #{m['n']} agenda", "url": m["agenda_url"], "date": m["agenda_created"][:10]})
+            if m.get("recording_url"):
+                core["recordings"].append({"title": f"Core Devs #{m['n']} recording", "url": m["recording_url"], "date": m["date"]})
+            src = m.get("notes_url") or m.get("agenda_url") or CORE_DEVS_URL
+            core["decisions_ais"] += [{"title": f"#{m['n']}: {d}", "url": src, "date": m["date"]} for d in m.get("decisions", [])]
+        if not held:
+            core["agendas"] = [{"title": f"Core Devs #{m['n']} agenda (for the {m['date']} call)", "url": m["agenda_url"], "date": m["agenda_created"][:10]}
+                               for m in meetings if m.get("agenda_created", "")[:7] == key and m["date"][:7] > key]
+        got.update(core)
+        excluded = manual.get("excluded", {}).get(key, {})
+        points = {c["id"]: 0 for c in CATEGORIES}
+        for k, cat, cap, _ in SUBMETRICS:
+            points[cat] += min(len(got[k]), cap)
+        names = ", ".join(f"#{m['n']} ({m['date']})" for m in held)
+        if key in excluded.get("core_devs", "") or "core_devs" in excluded:
+            meeting = {"html": f"📅 {excluded['core_devs']} — Core Devs excluded from this month", "muted": True}
+        elif held:
+            meeting = {"html": "📅 Core Devs " + names}
+        else:
+            meeting = {"html": "📅 No Core Devs call this month", "muted": True}
+        out[key] = {"points": points, "meeting": meeting, "items": got,
+                    "participants": len(items.get(key, {}).get("participants", []))}
+        if excluded:
+            out[key]["excluded"] = excluded
+        if key in manual.get("partial", {}):
+            out[key]["partial"] = manual["partial"][key]
+    meta = {"_submetrics": [list(x) for x in SUBMETRICS]}
+    (ROOT / "data" / "months.json").write_text(json.dumps({**meta, **out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
 def load_months():
-    data = json.loads((ROOT / "data" / "months.json").read_text(encoding="utf-8"))
+    data = build_months()
     months = []
     for key in sorted(data):
         d = data[key]
@@ -170,16 +233,19 @@ def load_months():
             if not 0 <= p <= c["max"]:
                 raise ValueError(f"{key}: {c['id']} points {p} outside 0..{c['max']}")
             ratios[c["id"]] = None if c["id"] in excluded else p / c["max"]
-        # A category excluded for the month (e.g. no Core Devs call scheduled over the
-        # holidays) drops out, and the remaining weights are rescaled to sum to 1.
+        # A category excluded for the month (a cancelled or unscheduled Core Devs call)
+        # drops out, and the remaining weights are rescaled to sum to 1.
         inc = [c for c in CATEGORIES if ratios[c["id"]] is not None]
         wsum = sum(c["weight"] for c in inc)
         index = sum(c["weight"] * round(ratios[c["id"]], 3) for c in inc) / wsum * 100
         raw_index = sum(c["weight"] * ratios[c["id"]] for c in inc) / wsum * 100
         dt = datetime.date(int(key[:4]), int(key[5:]), 1)
-        months.append({"key": key, "date": dt, "points": pts, "ratios": ratios,
-                       "partial": d.get("partial"),
-                       "excluded": excluded, "index": round(index, 1), "raw_index": raw_index, "meeting": d["meeting"], "notes": d["notes"]})
+        months.append({"key": key, "date": dt, "points": pts, "ratios": ratios, "items": d["items"],
+                       "participants": d.get("participants", 0), "partial": d.get("partial"),
+                       "excluded": excluded, "index": round(index, 1), "raw_index": raw_index, "meeting": d["meeting"]})
+    for i, m in enumerate(months):
+        window = months[max(0, i - 2): i + 1]
+        m["rolling"] = round(sum(x["raw_index"] for x in window) / len(window), 1)
     return months
 
 
@@ -259,17 +325,31 @@ def checkmath(m):
 
     def cell(c):
         if c["id"] in ex:
-            pts, note = "Excluded", f'{ex[c["id"]]} — left out of this month\'s index'
+            pts, note = "Excluded", f'{html.escape(ex[c["id"]])} — left out of this month\'s index'
         else:
             pts = f'{m["points"][c["id"]]}/{c["max"]} pts → {pct(m["ratios"][c["id"]])}'
-            note = m["notes"][c["id"]]
+            rows = []
+            for k, cat, cap, name in SUBMETRICS:
+                if cat != c["id"]:
+                    continue
+                its = m["items"].get(k, [])
+                links = "".join(
+                    f'<li><a class="cm-link" href="{html.escape(i["url"])}" target="_blank" rel="noopener">{html.escape(i["title"])}</a> '
+                    f'<span class="cm-date">{i["date"]}</span></li>' for i in its[:15])
+                more = f'<li class="cm-date">… and {len(its) - 15} more</li>' if len(its) > 15 else ""
+                head = f'{name}: <strong>{min(len(its), cap)}/{cap}</strong>' + (f' ({len(its)} found)' if len(its) > cap else "")
+                rows.append(f'<details class="cm-items"><summary>{head}</summary><ul>{links}{more}</ul></details>' if its
+                            else f'<div class="cm-items-empty">{head}</div>')
+            note = "".join(rows)
         return (f'<div class="cm-cell"><div class="cm-cell-label" style="color:{c["color"]};">{c["label"]} ({round(c["weight"] * 100)}%)</div>'
                 f'<div class="cm-cell-pts">{pts}</div><div class="cm-cell-note">{note}</div></div>\n')
     cells = "".join(cell(c) for c in CATEGORIES)
     return (f'<details class="cm-month"><summary><span>{label(m)} &mdash; <strong>{m["index"]:.1f}%</strong></span>'
             f'<span class="cm-tags">{tags}</span></summary>\n'
             f'<div class="cm-formula">Index = {a} = {b} = {m["index"]:.1f}%</div>\n<div class="cm-body">\n'
-            f'<div class="cm-meeting"{style}>{m["meeting"]["html"]}</div>\n<div class="cm-grid">\n{cells}</div>\n'
+            f'<div class="cm-meeting"{style}>{m["meeting"]["html"]}</div>\n'
+            f'<div class="cm-context">{m["participants"]} people active in FIPs PRs, reviews and Discussions · 3-month average {m["rolling"]:.1f}%</div>\n'
+            f'<div class="cm-grid">\n{cells}</div>\n'
             f'<p style="font-size:11px;color:rgb(71,85,105);margin-top:6px;">Sources: <a class="cm-link" href="{FIPS_URL}" '
             f'target="_blank">filecoin-project/FIPs ↗</a> &nbsp;·&nbsp; <a class="cm-link" href="{CORE_DEVS_URL}" '
             f'target="_blank">filecoin-project/core-devs ↗</a></p>\n</div></details>\n')
@@ -279,26 +359,29 @@ def methodology(months):
     first, last = full(months[0]["date"]), full(months[-1]["date"])
     by_key = {m["key"]: m for m in months}
     w = {c["id"]: c["weight"] for c in CATEGORIES}
-    cal = ", ".join(f"{n} {mo} ({iss})" for n, mo, iss in MEETING_CALENDAR)
-    events = ", ".join(f'{t} ({full(by_key[k]["date"])} score: {by_key[k]["index"]:.1f}%)' for t, k in NOTABLE_EVENTS if k in by_key)
-    issues = sorted(int(i[1:]) for _, _, i in MEETING_CALENDAR)
+    meetings = json.loads((ROOT / "data" / "meetings.json").read_text(encoding="utf-8"))
+    cal = ", ".join(f'#{m["n"]} {datetime.date.fromisoformat(m["date"]).strftime("%b %-d, %Y")}' for m in meetings)
+    held = {m["date"][:7] for m in meetings}
+    no_call = [label(m) + (" (excluded)" if m["excluded"] else "") for m in months if m["key"] not in held]
+    events = ", ".join(f'{t} ({full(by_key[k]["date"])}: {by_key[k]["index"]:.1f}%)' for t, k in NOTABLE_EVENTS if k in by_key)
+    subs = "".join(f"<li>{name} (cap {cap})</li>" for _, _, cap, name in SUBMETRICS)
     return f"""<details class="methodology">
     <summary>Methodology &amp; Data Sources</summary>
     <div class="method-body">
-      <h4>Scoring Formula</h4>
+      <h4>What this measures</h4>
+      <p>How openly Filecoin governance work is carried out and documented: whether proposals, decisions, calls and upgrades leave a public record people can follow. It is a measure of process transparency. It does not judge whether individual decisions were right.</p>
+      <h4>Scoring</h4>
       <p><code>Index = {w['artifacts']:.2f} &times; Artifacts + {w['core_devs']:.2f} &times; CoreDevs + {w['comms']:.2f} &times; Comms + {w['github']:.2f} &times; GitHub</code></p>
-      <p>Each category = <code>min(actual, cap) &divide; denominator</code>. Anti-spam caps prevent gaming.</p>
-      <h4>Categories</h4>
-      <p><strong>Artifacts ({w['artifacts']:.0%}, max 10 pts):</strong> Charter/governance doc updates (cap 2) + GH announcements (cap 4) + FIP decision log updates (cap 4).</p>
-      <p><strong>Core Devs ({w['core_devs']:.0%}, max 6 pts):</strong> Agenda published (cap 1) + Meeting recording published (cap 1) + Decisions &amp; Action Items (cap 4). Months with no meeting score 0 on all three sub-metrics unless an agenda was published for a future meeting. When no call is scheduled for a known reason (for example the December holidays), Core Devs is excluded for that month instead and the other weights are rescaled. Recordings were on YouTube for meetings #73&ndash;#81; from #82 (Aug 2025) onward they are hosted on danny.spesh.com, and from #92 also on Filecoin (IPFS links in the core-devs README).</p>
-      <p><strong>Communications ({w['comms']:.0%}, max 9 pts):</strong> Gov &amp; network upgrade updates on GitHub (cap 6) + Public blogs / FIP explainers (cap 3). Includes FIP one-pager explainers published on Slack.</p>
-      <p><strong>GitHub Activity ({w['github']:.0%}, max 18 pts):</strong> Issue updates (cap 6) + PR review comments (cap 6) + FIP lifecycle transitions (cap 6).</p>
-      <h4>Data Source: Live GitHub</h4>
-      <p>All months scored from <code>filecoin-project/FIPs</code> and <code>filecoin-project/core-devs</code> GitHub activity: merged PRs, agenda issues (#{issues[0]}&ndash;#{issues[-1]} verified), public recordings, FIP status transitions, and governance documentation, plus public blog posts and Slack FIP explainers for Communications. Month data lives in <code>data/months.json</code> in the GitHub repo.</p>
-      <h4>Meeting Calendar ({first} &ndash; {last})</h4>
-      <p>Core Devs meetings confirmed from GitHub issue numbers: {cal}. No meetings: {", ".join(NO_MEETING_MONTHS)}.</p>
+      <p>Every point is one public item &mdash; a merged PR, a Discussion, an issue, an agenda, a recording, a decision in the notes, a blog post &mdash; and each month&rsquo;s breakdown links to them. Each sub-metric is capped so a burst of activity can&rsquo;t inflate the score: a category scores <code>min(items, cap) &divide; max points</code>.</p>
+      <ul>{subs}</ul>
+      <h4>Core Devs months</h4>
+      <p>A month with a call earns the agenda, recording and decision points from that call. A month without a call earns the agenda point if the next call&rsquo;s agenda was posted that month. When a call is cancelled or not scheduled (for example over the December holidays), Core Devs is left out of that month and the other three weights are rescaled, so the month isn&rsquo;t marked down for it.</p>
+      <h4>Sources</h4>
+      <p>Collected by <code>collect.py</code> from <code>filecoin-project/FIPs</code> (PRs, status changes, reviews, Discussions, issues), <code>filecoin-project/core-devs</code> (agendas, notes, recordings, upgrade docs, commits) and the network upgrade thread in <code>filecoin-project/community</code>. Blog posts and FIP one-pagers shared on Slack are listed by hand in <code>data/manual.json</code> with links. The headline also shows a 3-month average, which smooths out quiet months between network upgrades.</p>
+      <h4>Core Devs calls ({first} &ndash; {last})</h4>
+      <p>{cal}. Months without a call: {", ".join(no_call)}.</p>
       <h4>Notable Events</h4>
-      <p>{events}. No-meeting months score lower on Core Devs ({w['core_devs']:.0%} weight).</p>
+      <p>{events}.</p>
     </div>
   </details>
 """
@@ -326,13 +409,14 @@ def render(months):
 <div class="page">
   <div class="header">
     <h1>Governance Transparency Index</h1>
-    <div class="subtitle">Filecoin Protocol &middot; Live GitHub Data</div>
+    <div class="subtitle">Filecoin Protocol &middot; How openly governance work is carried out and documented &middot; every point links to a public record</div>
   </div>
   <div class="hero">
     <div class="hero-label">Overall Index Score &mdash; {"Current Month (in progress)" if latest.get("partial") else "Latest Complete Month"}</div>
     <div class="hero-score">{latest["index"]:.1f}</div>
     <div class="hero-max">OUT OF 100</div>
     <div class="hero-month">{lf}</div>
+    <div class="hero-rolling">3-month average: <strong>{latest["rolling"]:.1f}</strong></div>
   </div>
   <div class="q-row">{q_cards(qs)}</div>
   <div class="section">

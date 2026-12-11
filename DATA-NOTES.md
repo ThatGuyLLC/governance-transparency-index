@@ -1,40 +1,45 @@
 # Data notes
 
-## Where the months come from
+## What the index measures
 
-- **Jul 2024 – Jun 2026** are the scores and evidence notes published on the live site (last generated 2026-07-13), copied into `data/months.json` unchanged. Rebuilding from this repo reproduces that page.
-- **Jul 2026 – Dec 2026** (December through Dec 11) were scored in December 2026 with the same caps and weights, from the sources below.
+How openly Filecoin governance work is carried out and documented: whether proposals, decisions, Core Devs calls and network upgrades leave a public record that people can follow. It measures process transparency. It does not judge whether individual decisions were right.
 
-## How Jul – Dec 2026 were counted
+## How a month is scored
 
-| Sub-metric | Counted from |
-|---|---|
-| Charter & governance doc updates | Merged changes to FIP-0001, the FIP editor list / CODEOWNERS, Governance charters, and Core Devs membership or cadence |
-| GitHub announcement posts | New Discussions in `filecoin-project/FIPs` and posts in the network upgrade thread (`filecoin-project/community` Discussion #74) |
-| FIP decision log / status updates | FIP status changes merged to FIPs `master` (Last Call, Accepted, Final) and new FIPs/FRCs logged |
-| Agenda / recording | The Core Devs agenda issue and the recording link in the core-devs README |
-| Decisions & action items | The Decision sections in that month's Core Devs notes |
-| Gov & network upgrade updates on GitHub | Discussion #74 posts, core-devs `Network Upgrades/` and `upgrades.json` commits, new governance Discussions |
-| Public blogs / FIP explainers | Posts on filecoin.io / fil.org about upgrades and FIPs, and FIP one-pagers shared on Slack |
-| Issue updates | Issues opened or closed in FIPs and core-devs |
-| PR review comments | Inline review comments on FIPs PRs |
-| FIP lifecycle transitions | FIP status changes plus new FIP/FRC drafts merged |
+Every point is one public item, and each month's breakdown links to the items behind it. Each sub-metric is capped, so a burst of activity in one area can't inflate the score.
 
-| Month | Artifacts | Core Devs | Comms | GitHub | Index |
-|---|---|---|---|---|---|
-| Jul 2026 | 0/10 | 1/6 | 1/9 | 7/18 | 18.1% |
-| Aug 2026 | 5/10 | 6/6 | 0/9 | 11/18 | 55.8% |
-| Sep 2026 | 7/10 | excluded | 3/9 | 8/18 | 50.0% |
-| Oct 2026 | 9/10 | 6/6 | 8/9 | 10/18 | 82.0% |
-| Nov 2026 | 6/10 | 6/6 | 3/9 | 16/18 | 73.3% |
-| Dec 2026 (to Dec 11) | 6/10 | excluded | 7/9 | 5/18 | 51.9% |
+| Category (weight) | Sub-metric (cap) | Counted from |
+|---|---|---|
+| Artifacts (25%) | Charter & governance doc updates (2) | Merged FIPs PRs that change FIP-0001, `Governance/`, CODEOWNERS (the editor list), `templates/`, `proposing.md`, `mission.md` or the agent guide; core-devs commits that change the Core Devs list or meeting cadence |
+| | GitHub announcements (4) | New FIPs Discussions; posts in the network upgrade thread (`filecoin-project/community` Discussion #74) |
+| | FIP status decisions (4) | Each `status:` change in a FIP or FRC merged to FIPs `master` |
+| Core Devs (25%) | Agenda published (1) | The call's agenda issue, posted before the call |
+| | Recording published (1) | A public recording link in the core-devs README |
+| | Decisions & action items (4) | Lines under decision, outcome, next-step or action-item headings in that call's notes |
+| Communications (20%) | Governance & upgrade updates on GitHub (6) | Network upgrade thread posts; core-devs commits (notes, upgrade docs, README) |
+| | Blog posts & FIP explainers (3) | Posts on fil.org / filecoin.io / The Upload about governance, FIPs or upgrades, and FIP one-pagers shared on Slack (listed in `data/manual.json`) |
+| GitHub (30%) | Issues opened or closed (6) | Issues in FIPs and core-devs |
+| | PR reviews & review comments (6) | Reviews and inline comments on FIPs PRs by someone other than the author |
+| | FIP lifecycle transitions (6) | Status changes plus new FIP and FRC drafts merged |
 
-## Excluded categories
+The index is the weighted sum of the four categories. The headline also shows a 3-month average, which evens out the quiet months between network upgrades.
 
-The September 2026 Core Devs call was cancelled, and no call is scheduled in December 2026 because of the holidays, so Core Devs is excluded for those months (`"excluded"` in `data/months.json`) rather than scored 0. The index for those months is the weighted sum of the other three categories divided by their weights (0.75).
+## Core Devs months
 
-## Caveats
+- A month with a call earns the agenda, recording and decision points from that call.
+- A month without a call earns the agenda point if the next call's agenda was posted that month.
+- When a call is cancelled or not scheduled, Core Devs is left out of that month and the other weights are rescaled, so the month isn't marked down for it. The reason is recorded in `data/manual.json` (`excluded`). This currently covers September 2026 (cancelled) and December 2026 (holidays).
 
-- **Slack and social posts:** these have no public archive, so Communications may be undercounted. Aug and Sep 2026 found no blog post or Slack explainer.
-- **Nov 2026 explainer:** the one explainer counted for Nov 2026 is the FIP-0119 one-pager. Edit `data/months.json` if more explainers went out.
-- **Months with no Core Devs call:** Jul 2026 had no call and scores 0 on Core Devs apart from the agenda posted for the Aug 5 call. Sep and Dec 2026 are excluded instead (see above).
+## Files and refreshing
+
+- `collect.py` pulls the GitHub items into `data/items.json` and the Core Devs calls into `data/meetings.json`. It needs the GitHub CLI.
+- `data/manual.json` holds what GitHub can't show: blog posts and Slack explainers (with links), meeting-date corrections, exclusions, and decisions read by hand where notes don't use headings.
+- `generate_governance_index.py` scores every month, writes `data/months.json` (points plus the linked items) and `MONTHLY_SCORES`, and builds a standalone `index.html`. The FIPs dashboard reads `MONTHLY_SCORES` and `data/months.json`.
+
+To refresh: run `python3 collect.py`, add any new blog posts, explainers or exclusions to `data/manual.json`, then run `python3 generate_governance_index.py` and commit.
+
+## Known gaps
+
+- **Blog posts and Slack explainers:** these are listed by hand, so a post that isn't added to `data/manual.json` doesn't count.
+- **Core Devs #80 and #81 (May and June 2025):** these have agendas but no public notes or recording, so they score only the agenda point.
+- **Earlier hand-scored version:** all months were rescored from linked items in December 2026, so they differ from the hand-scored version previously on the standalone site.
