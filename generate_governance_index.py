@@ -126,7 +126,7 @@ MONTHLY_SCORES = {
     "2025-11": {"artifacts": 1.000, "core_devs": 0.667, "comms": 0.667, "github": 0.722},
     "2025-12": {"artifacts": 1.000, "core_devs": 0.500, "comms": 0.889, "github": 0.833},
     "2026-01": {"artifacts": 0.600, "core_devs": 0.667, "comms": 0.667, "github": 0.556},
-    "2026-02": {"artifacts": 1.000, "core_devs": 0.667, "comms": 0.667, "github": 0.778},
+    "2026-02": {"artifacts": 1.000, "core_devs": 0.667, "comms": 0.778, "github": 0.778},
     "2026-03": {"artifacts": 0.800, "core_devs": 0.667, "comms": 0.778, "github": 0.833},
     "2026-04": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.444, "github": 0.611},
     "2026-05": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.833},

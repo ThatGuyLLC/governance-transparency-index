@@ -5137,7 +5137,7 @@
   "points": {
    "artifacts": 10,
    "core_devs": 4,
-   "comms": 6,
+   "comms": 7,
    "github": 14
   },
   "sub": {
@@ -5148,7 +5148,7 @@
    "agenda_lead": 2,
    "notes_prompt": 0,
    "decisions_logged": 1,
-   "weekly_cadence": 3,
+   "weekly_cadence": 4,
    "fip_announced": 3,
    "explainer": 0,
    "pr_response": 6,
@@ -5260,8 +5260,8 @@
    ],
    "weekly_cadence": [
     {
-     "title": "✗ Feb 1–7: no update",
-     "url": "",
+     "title": "✓ Feb 1–7: 1 update, e.g. Post in FIPs Discussion #1231: FIL Price Regimes, Hardware Cost Inflation, and Price-Aware Commitment Multipliers",
+     "url": "https://github.com/filecoin-project/FIPs/discussions/1231#discussioncomment-15676962",
      "date": "2026-02-01"
     },
     {
@@ -5950,8 +5950,8 @@
      "date": "2026-04-08"
     },
     {
-     "title": "✓ Apr 15–21: 4 updates, e.g. #fil-fips: FIP-0115 Accepted",
-     "url": "https://filecoinproject.slack.com/archives/C01EU76LPCJ/p1776348079694349",
+     "title": "✓ Apr 15–21: 5 updates, e.g. Post in core-devs Discussion #205: nv28 (Fire Horse, 丙午) Network Upgrade Planning",
+     "url": "https://github.com/filecoin-project/core-devs/discussions/205#discussioncomment-16572075",
      "date": "2026-04-15"
     },
     {
@@ -6190,12 +6190,12 @@
      "date": "2026-05-01"
     },
     {
-     "title": "✓ May 8–14: 2 updates, e.g. #fil-core-devs: FIP-0112 summary final draft",
-     "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1778510522892459",
+     "title": "✓ May 8–14: 3 updates, e.g. Post in FIPs Discussion #1249: Deprecate FIL+ and Fund Services via Block Reward Split",
+     "url": "https://github.com/filecoin-project/FIPs/discussions/1249#discussioncomment-16856313",
      "date": "2026-05-08"
     },
     {
-     "title": "✓ May 15–21: 5 updates, e.g. #fil-gov: Incentive Reform Community Forum announcement",
+     "title": "✓ May 15–21: 6 updates, e.g. #fil-gov: Incentive Reform Community Forum announcement",
      "url": "https://filecoinproject.slack.com/archives/C0535S9TUUF/p1778874099211949",
      "date": "2026-05-15"
     },
@@ -8201,12 +8201,12 @@
    ],
    "weekly_cadence": [
     {
-     "title": "✓ Dec 1–7: 6 updates, e.g. Post in FIPs Discussion #1290: Remove the payment channel (paych) actor entirely",
+     "title": "✓ Dec 1–7: 7 updates, e.g. Post in FIPs Discussion #1290: Remove the payment channel (paych) actor entirely",
      "url": "https://github.com/filecoin-project/FIPs/discussions/1290#discussioncomment-20041128",
      "date": "2026-12-01"
     },
     {
-     "title": "✓ Dec 8–14: 10 updates, e.g. #fil-core-devs: Core Devs #96 summary, recording and notes",
+     "title": "✓ Dec 8–14: 12 updates, e.g. #fil-core-devs: Core Devs #96 summary, recording and notes",
      "url": "https://filecoinproject.slack.com/archives/CSC2632KB/p1796787505088259",
      "date": "2026-12-08"
     }

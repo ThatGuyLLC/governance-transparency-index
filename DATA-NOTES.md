@@ -63,7 +63,7 @@ The team and each person's months are listed in `team` in `data/manual.json`:
 | Lucky Nwachukwu | Jul 2024 – Mar 2025 |
 | Danny O'Brien | Dec 2024 – Aug 2025 |
 | Tanisha Katara | Apr 2025 – Feb 2026 |
-| Michael Madoff | Aug 2025 – now (Slack only; GitHub login not on file) |
+| Michael Madoff | Aug 2025 – now (GitHub @decentramike) |
 | Christian Taylor | Feb 2026 – now |
 
 GitHub responsiveness and status PRs count whoever acts: an editor, a reviewer or the team. The team's job is to make sure someone does.
