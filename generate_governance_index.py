@@ -2,13 +2,12 @@
 """
 Builds the Filecoin Governance Transparency Index site (index.html).
 
-Grades the Filecoin Foundation governance team on its own duties: FIP process
-stewardship, the Core Devs cycle, network upgrade coordination, and
-announcements and repo upkeep. Only work by people on the team that month
-(`team` in data/manual.json) counts.
+Scores how effectively Filecoin governance is run and shown in public, in the
+four original categories (artifacts, Core Devs, communications, GitHub). Each
+sub-metric measures timeliness, cadence, coverage or responsiveness, not volume.
 
 HOW TO UPDATE
-    1. python3 collect.py            (GitHub record -> data/items.json, data/meetings.json)
+    1. python3 collect.py            (GitHub record -> data/items.json, records.json, meetings.json)
     2. Add the team's new Slack posts, blog posts, Implementers call records and
        any cancelled calls to data/manual.json.
     3. python3 generate_governance_index.py
@@ -16,9 +15,9 @@ HOW TO UPDATE
        refreshes MONTHLY_SCORES below, which the FIPs dashboard reads.
     4. Commit all changed files.
 
-Scoring: duties score the share of what was due (full marks when nothing was
-due); activity sub-metrics count linked items up to a cap. A category is its
-points / max points, and the index is the weighted sum (weights below).
+Scoring: most sub-metrics are the share of what was due that month (full marks
+when nothing was due). A category is its points / max points, and the index is
+the weighted sum (weights below).
 """
 
 import datetime
@@ -35,66 +34,68 @@ ROOT = Path(__file__).resolve().parent
 # =============================================================================
 CATEGORIES = [
     {
-        "id": "fip_process",
-        "name": "FIP Process Stewardship",
-        "short": "FIP process",
-        "label": "FIPs",
-        "weight": 0.30,
-        "max": 9,
+        "id": "artifacts",
+        "name": "Published Governance Artifacts",
+        "short": "Artifacts",
+        "label": "Artifacts",
+        "weight": 0.25,
+        "max": 10,
         "color": "#0891b2",
-        "description": "Announcing FIPs that enter Last Call or are accepted, processing status changes on GitHub, and working FIP PRs and Discussions.",
-        "denominator": "9 points (3 + 3 + 3)",
+        "description": "Is the public record of decisions correct, prompt and current? FIP status matches in the FIP and the README, status PRs merge quickly, and process and upgrade docs are kept up to date.",
+        "denominator": "10 points (4 + 4 + 2)",
         "metrics": [
-            "Last Call and Accepted FIPs announced by the team (3, share of those due)",
-            "FIP status PRs the team opened, approved or merged (3, share of those due)",
-            "FIP PRs and Discussions the team worked on (cap 3)",
+            "Status changes recorded in both the FIP and the README within 7 days (4, share of changes)",
+            "Status PRs merged within 7 days of opening (4, share of PRs)",
+            "Process and upgrade docs updated in the last 90 days (2; 1 if within 180)",
         ],
     },
     {
         "id": "core_devs",
-        "name": "Core Devs Cycle",
+        "name": "Core Devs Transparency",
         "short": "Core Devs",
         "label": "Core Devs",
-        "weight": 0.30,
-        "max": 5,
-        "color": "#7c3aed",
-        "description": "Running the monthly Core Devs call end to end: agenda, announcement, recording, notes and follow-up.",
-        "denominator": "5 points (1 each)",
-        "metrics": [
-            "Agenda published on GitHub before the call (1)",
-            "Call announced in Slack before the call (1)",
-            "Recording published (1)",
-            "Notes published in core-devs (1)",
-            "Recap or follow-up posted after the call (1)",
-        ],
-    },
-    {
-        "id": "upgrades",
-        "name": "Network Upgrade Coordination",
-        "short": "Upgrades",
-        "label": "Upgrades",
-        "weight": 0.20,
-        "max": 4,
-        "color": "#ea580c",
-        "description": "Upgrade planning threads, scope and timeline posts, naming votes, release coordination with implementers and upgrade announcements.",
-        "denominator": "4 points (cap 4)",
-        "metrics": [
-            "Upgrade coordination posts on GitHub and Slack, Implementers calls and upgrade announcements (cap 4)",
-        ],
-    },
-    {
-        "id": "announcements",
-        "name": "Announcements and Repo Upkeep",
-        "short": "Announcements",
-        "label": "Announcements",
-        "weight": 0.20,
+        "weight": 0.25,
         "max": 6,
-        "color": "#059669",
-        "description": "Governance announcements, weekly updates, working-group posts and blog posts, plus PRs, issues and commits that keep the FIPs and core-devs repos current.",
-        "denominator": "6 points (4 + 2)",
+        "color": "#7c3aed",
+        "description": "Is the Core Devs call held on its monthly cadence, prepared in advance and documented promptly?",
+        "denominator": "6 points (1 + 2 + 2 + 1)",
         "metrics": [
-            "Governance announcements, weekly updates and blog posts (cap 4)",
-            "PRs, issues and commits in FIPs and core-devs (cap 2)",
+            "Monthly call held (1)",
+            "Agenda out 5+ days before the call (2; 1 if 1–4 days)",
+            "Notes and recording up within 7 days (2; 1 if within 21)",
+            "Decisions and action items recorded in the notes (1)",
+        ],
+    },
+    {
+        "id": "comms",
+        "name": "Governance Communications",
+        "short": "Communications",
+        "label": "Comms",
+        "weight": 0.20,
+        "max": 9,
+        "color": "#ea580c",
+        "description": "Does the community hear from governance regularly, about every decision, in a form non-specialists can follow?",
+        "denominator": "9 points (4 + 3 + 2)",
+        "metrics": [
+            "An update in every week of the month (4, share of weeks)",
+            "Last Call and Accepted FIPs announced within 7 days (3, share of decisions)",
+            "At least one one-pager, summary, forum, recording or blog post (2)",
+        ],
+    },
+    {
+        "id": "github",
+        "name": "GitHub Activity Index",
+        "short": "GitHub",
+        "label": "GitHub",
+        "weight": 0.30,
+        "max": 18,
+        "color": "#059669",
+        "description": "Is the FIP process responsive? New PRs and Discussions get an answer within a week, and open PRs don't sit idle.",
+        "denominator": "18 points (6 + 6 + 6)",
+        "metrics": [
+            "New FIP PRs answered within 7 days (6, share of PRs)",
+            "New FIP Discussions answered within 7 days (6, share of Discussions)",
+            "Open FIP PRs touched in the last 60 days (6, share of open PRs)",
         ],
     },
 ]
@@ -106,36 +107,36 @@ CATEGORIES = [
 # =============================================================================
 MONTHLY_SCORES = {
     # BEGIN GENERATED
-    "2024-07": {"fip_process": 1.000, "core_devs": 0.800, "upgrades": 0.250, "announcements": 0.500},
-    "2024-08": {"fip_process": 1.000, "core_devs": 1.000, "upgrades": 1.000, "announcements": 1.000},
-    "2024-09": {"fip_process": 0.667, "core_devs": 1.000, "upgrades": 0.500, "announcements": 0.667},
-    "2024-10": {"fip_process": 0.778, "core_devs": 1.000, "upgrades": 1.000, "announcements": 0.167},
-    "2024-11": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 0.500, "announcements": 0.833},
-    "2024-12": {"fip_process": 0.667, "core_devs": 0.800, "upgrades": 0.750, "announcements": 0.500},
-    "2025-01": {"fip_process": 0.778, "core_devs": None, "upgrades": 0.500, "announcements": 0.500},
-    "2025-02": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 0.250, "announcements": 0.667},
-    "2025-03": {"fip_process": 1.000, "core_devs": 1.000, "upgrades": 0.250, "announcements": 1.000},
-    "2025-04": {"fip_process": 1.000, "core_devs": None, "upgrades": 0.250, "announcements": 0.500},
-    "2025-05": {"fip_process": 0.889, "core_devs": 0.400, "upgrades": 0.000, "announcements": 0.667},
-    "2025-06": {"fip_process": 0.667, "core_devs": 0.400, "upgrades": 0.250, "announcements": 0.833},
-    "2025-07": {"fip_process": 1.000, "core_devs": None, "upgrades": 0.250, "announcements": 0.500},
-    "2025-08": {"fip_process": 0.778, "core_devs": 1.000, "upgrades": 1.000, "announcements": 0.333},
-    "2025-09": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 1.000, "announcements": 0.333},
-    "2025-10": {"fip_process": 0.778, "core_devs": 0.800, "upgrades": 1.000, "announcements": 1.000},
-    "2025-11": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 0.000, "announcements": 1.000},
-    "2025-12": {"fip_process": 0.667, "core_devs": 0.800, "upgrades": 0.000, "announcements": 0.667},
-    "2026-01": {"fip_process": 0.778, "core_devs": 0.800, "upgrades": 0.000, "announcements": 0.667},
-    "2026-02": {"fip_process": 1.000, "core_devs": 1.000, "upgrades": 0.250, "announcements": 0.667},
-    "2026-03": {"fip_process": 1.000, "core_devs": 0.800, "upgrades": 0.500, "announcements": 0.333},
-    "2026-04": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 1.000, "announcements": 0.333},
-    "2026-05": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 1.000, "announcements": 1.000},
-    "2026-06": {"fip_process": 0.778, "core_devs": 1.000, "upgrades": 1.000, "announcements": 0.833},
-    "2026-07": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 0.000, "announcements": 0.333},
-    "2026-08": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 0.500, "announcements": 0.333},
-    "2026-09": {"fip_process": 0.889, "core_devs": None, "upgrades": 0.750, "announcements": 0.500},
-    "2026-10": {"fip_process": 0.889, "core_devs": 1.000, "upgrades": 1.000, "announcements": 0.333},
-    "2026-11": {"fip_process": 1.000, "core_devs": 1.000, "upgrades": 1.000, "announcements": 1.000},
-    "2026-12": {"fip_process": 0.889, "core_devs": None, "upgrades": 1.000, "announcements": 1.000},
+    "2024-07": {"artifacts": 1.000, "core_devs": 0.833, "comms": 0.556, "github": 0.778},
+    "2024-08": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.778},
+    "2024-09": {"artifacts": 0.800, "core_devs": 1.000, "comms": 0.889, "github": 0.778},
+    "2024-10": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.778},
+    "2024-11": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.722},
+    "2024-12": {"artifacts": 1.000, "core_devs": 0.667, "comms": 0.667, "github": 0.833},
+    "2025-01": {"artifacts": 1.000, "core_devs": None, "comms": 1.000, "github": 0.833},
+    "2025-02": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.889},
+    "2025-03": {"artifacts": 1.000, "core_devs": 1.000, "comms": 1.000, "github": 0.556},
+    "2025-04": {"artifacts": 1.000, "core_devs": None, "comms": 0.778, "github": 0.778},
+    "2025-05": {"artifacts": 0.700, "core_devs": 0.333, "comms": 0.778, "github": 0.667},
+    "2025-06": {"artifacts": 0.500, "core_devs": 0.167, "comms": 0.556, "github": 0.944},
+    "2025-07": {"artifacts": 0.500, "core_devs": None, "comms": 1.000, "github": 0.833},
+    "2025-08": {"artifacts": 0.600, "core_devs": 1.000, "comms": 1.000, "github": 0.889},
+    "2025-09": {"artifacts": 0.900, "core_devs": 0.833, "comms": 0.667, "github": 0.889},
+    "2025-10": {"artifacts": 1.000, "core_devs": 0.500, "comms": 0.778, "github": 0.667},
+    "2025-11": {"artifacts": 1.000, "core_devs": 0.667, "comms": 0.667, "github": 0.722},
+    "2025-12": {"artifacts": 1.000, "core_devs": 0.500, "comms": 0.889, "github": 0.833},
+    "2026-01": {"artifacts": 0.600, "core_devs": 0.667, "comms": 0.667, "github": 0.556},
+    "2026-02": {"artifacts": 1.000, "core_devs": 0.667, "comms": 0.667, "github": 0.778},
+    "2026-03": {"artifacts": 0.800, "core_devs": 0.667, "comms": 0.778, "github": 0.833},
+    "2026-04": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.444, "github": 0.611},
+    "2026-05": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.833},
+    "2026-06": {"artifacts": 1.000, "core_devs": 1.000, "comms": 1.000, "github": 0.611},
+    "2026-07": {"artifacts": 1.000, "core_devs": 0.833, "comms": 0.889, "github": 0.778},
+    "2026-08": {"artifacts": 0.600, "core_devs": 0.833, "comms": 0.889, "github": 0.778},
+    "2026-09": {"artifacts": 0.800, "core_devs": None, "comms": 0.889, "github": 0.722},
+    "2026-10": {"artifacts": 1.000, "core_devs": 0.833, "comms": 1.000, "github": 0.389},
+    "2026-11": {"artifacts": 1.000, "core_devs": 0.833, "comms": 0.889, "github": 0.444},
+    "2026-12": {"artifacts": 1.000, "core_devs": None, "comms": 1.000, "github": 0.778},
     # END GENERATED
 }
 
@@ -153,32 +154,50 @@ CORE_DEVS_URL = "https://github.com/filecoin-project/core-devs"
 # =============================================================================
 # COMPUTATION
 # =============================================================================
-# Sub-metrics: (key, category, cap, label). Points come from linked public items,
-# and only work by the governance team that month counts (`team` in data/manual.json).
+# Sub-metrics: (key, category, points, label). Each one measures timeliness, cadence,
+# coverage or responsiveness, so it can't be raised by volume alone. Most are the share
+# of what was due that month; a month with nothing due earns full marks.
 SUBMETRICS = [
-    ("fip_notices", "fip_process", 3, "Last Call & Accepted FIPs announced"),
-    ("fip_status_prs", "fip_process", 3, "FIP status PRs the team opened, approved or merged"),
-    ("fip_work", "fip_process", 3, "FIP PRs & Discussions the team worked on"),
-    ("agendas", "core_devs", 1, "Agenda published before the call"),
-    ("call_announced", "core_devs", 1, "Call announced in Slack"),
-    ("recordings", "core_devs", 1, "Recording published"),
-    ("notes", "core_devs", 1, "Notes published"),
-    ("follow_ups", "core_devs", 1, "Recap or follow-up posted"),
-    ("upgrade_work", "upgrades", 4, "Upgrade coordination"),
-    ("announcements", "announcements", 4, "Announcements, weekly updates & blog posts"),
-    ("repo_upkeep", "announcements", 2, "PRs, issues & commits in FIPs and core-devs"),
+    ("records_complete", "artifacts", 4, "Status changes recorded in both the FIP and the README"),
+    ("status_prompt", "artifacts", 4, "Status PRs merged within 7 days of opening"),
+    ("docs_current", "artifacts", 2, "Process and upgrade docs updated in the last 90 days"),
+    ("call_held", "core_devs", 1, "Monthly call held"),
+    ("agenda_lead", "core_devs", 2, "Agenda out 5+ days before the call"),
+    ("notes_prompt", "core_devs", 2, "Notes and recording up within 7 days"),
+    ("decisions_logged", "core_devs", 1, "Decisions and action items in the notes"),
+    ("weekly_cadence", "comms", 4, "An update every week of the month"),
+    ("fip_announced", "comms", 3, "Last Call and Accepted FIPs announced within 7 days"),
+    ("explainer", "comms", 2, "Something explained to the wider community"),
+    ("pr_response", "github", 6, "New FIP PRs answered within 7 days"),
+    ("discussion_response", "github", 6, "New FIP Discussions answered within 7 days"),
+    ("backlog_active", "github", 6, "Open FIP PRs touched in the last 60 days"),
 ]
-# Ratio duties score the share of what was due; a month with nothing due earns full marks.
-RATIO_DUTIES = {"fip_notices", "fip_status_prs"}
+HOW_TO_RAISE = {
+    "records_complete": "Update the README table in the same PR as the FIP's status line.",
+    "status_prompt": "Chase editor approvals so status PRs merge within a week.",
+    "docs_current": "Refresh FIP-0001, templates, the editor or Core Devs list, or the upgrade doc at least once a quarter.",
+    "call_held": "Hold the call every month, or cancel it with a notice in #fil-core-devs.",
+    "agenda_lead": "Open the agenda issue at least 5 days before the call.",
+    "notes_prompt": "Commit the notes and recording link within a week of the call.",
+    "decisions_logged": "End the notes with a Decisions / Action items section.",
+    "weekly_cadence": "Post at least one governance update in each week (days 1–7, 8–14, 15–21, 22–end).",
+    "fip_announced": "Post a Last Call or Accepted notice within a week of the status change.",
+    "explainer": "Publish a one-pager, summary, forum, recording or blog post for non-specialists.",
+    "pr_response": "Make sure every new FIP PR gets a review or comment within a week, from an editor or the team.",
+    "discussion_response": "Reply to every new FIP Discussion within a week, or route it to someone who can.",
+    "backlog_active": "Ping, review or close open FIP PRs before they go 60 days without a response.",
+}
+PROMPT_DAYS, BACKLOG_DAYS, DOC_DAYS, NOTICE_DAYS = 7, 60, 90, 7
 ANNOUNCED_STATUSES = {"Last Call", "Accepted"}
-DECIDED_STATUSES = {"Last Call", "Accepted", "Final", "Rejected", "Withdrawn", "Deferred", "Superseded"}
-NOTICE_WINDOW = 21  # days either side of the merge
+BOTS = re.compile(r"\[bot\]$|^copilot|^Copilot$|codex|^github-actions", re.I)
+DOC_FILES = re.compile(r"^(FIPS/fip-0001\.md|Governance/|CODEOWNERS$|templates/|proposing\.md$|mission\.md$|AGENTS\.md$|CLAUDE\.md$|\.github/)")
+DOC_COMMIT = re.compile(r"README|Core Devs? list|v\d+\.md|upgrade|schedule|cadence", re.I)
 
 FIP_REF = re.compile(r"\b(?:FIP|FRC)[-\s]?0*(\d{2,4})\b|(?<=[,&] )0(\d{3})\b|(?<=and FIP-)0*(\d{2,4})\b", re.I)
 KIND_FIP = re.compile(r"Last Call|Accepted|Final Call|one-pager|summar|enters|pass(es)? Last Call|draft for review|Last Call extended", re.I)
 KIND_CORE = re.compile(r"Core Devs?\b|Implementers sync|Governance <> Implementers", re.I)
 KIND_UPGRADE = re.compile(r"\bnv ?\d+|\bupgrade|code freeze|Calib|release|naming|Solstice|Fire Horse|Tuk Tuk|Teep|Golden Week|scope", re.I)
-EXPLAINER = re.compile(r"one-pager|summar", re.I)
+EXPLAINER = re.compile(r"one-pager|summar|forum|explainer|office hours|AMA|recording|infographic|demo", re.I)
 STATUS_WORDS = {"Last Call": re.compile(r"Last Call|enters|Final Call", re.I),
                 "Accepted": re.compile(r"Accepted|pass(es|ed)? (out of )?Last Call", re.I)}
 RECAP = re.compile(r"recap|summary|recording|notes|minutes|follow-up|published", re.I)
@@ -198,7 +217,7 @@ def _fips(title):
 
 
 def _kind(title):
-    """Which duty a Slack post or blog post belongs to, from its title."""
+    """Which duty a Slack post belongs to, from its title."""
     body = title.split(": ", 1)[-1]
     if _fips(body) and KIND_FIP.search(body) and not KIND_CORE.search(body):
         return "fip"
@@ -209,124 +228,208 @@ def _kind(title):
     return "announce"
 
 
+def _d(s):
+    return datetime.date.fromisoformat(s[:10])
+
+
 def _days(a, b):
-    return (datetime.date.fromisoformat(a[:10]) - datetime.date.fromisoformat(b[:10])).days
+    return (_d(a) - _d(b)).days
+
+
+def _ratio(cap, done, due):
+    return cap if due == 0 else round(cap * done / due)
+
+
+def _na(text, key):
+    return [{"title": text, "url": "", "date": key}]
 
 
 def build_months():
-    """Score each month from the team's linked items in data/items.json, data/meetings.json and data/manual.json."""
+    """Score each month from data/items.json, records.json, meetings.json and manual.json."""
     items = json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
+    records = json.loads((ROOT / "data" / "records.json").read_text(encoding="utf-8"))
     meetings = json.loads((ROOT / "data" / "meetings.json").read_text(encoding="utf-8"))
     manual = json.loads((ROOT / "data" / "manual.json").read_text(encoding="utf-8"))
     team = manual["team"]
+    today = datetime.date.today()
 
     def on(login, month):
         return bool(login) and any(t["github"] == login and t["from"] <= month <= (t["to"] or "9999") for t in team)
 
+    prs = {int(n): p for n, p in records["prs"].items()}
+    discussions = {int(n): d for n, d in records["discussions"].items()}
+    for x in list(prs.values()) + list(discussions.values()):
+        x["activity"] = [a for a in x["activity"] if not BOTS.search(a[1])]
     posts = [dict(p, kind=_kind(p["title"])) for p in manual.get("slack_posts", [])]
-    posts += [dict(b, kind="upgrade" if KIND_UPGRADE.search(b["title"]) else "announce")
-              for b in manual.get("public_blogs", []) if not b.get("not_counted")]
-    team_comments = [c for mo, v in items.items() for c in v.get("discussion_comments", []) + v.get("discussions", []) + v.get("upgrade_thread", [])
-                     if c.get("repo") in ("FIPs", None) and on(c["by"], mo)]
-    keys = _month_range(min(items), max(items))
+    blogs = [dict(b, kind="blog") for b in manual.get("public_blogs", []) if not b.get("not_counted")]
+    gh_posts = [dict(c, kind="github") for mo, v in items.items()
+                 for c in v.get("upgrade_thread", []) + v.get("discussions", []) + v.get("discussion_comments", []) if on(c["by"], mo)]
+    notices = [(p["title"], p["url"], p["date"], _fips(p["title"]), True) for p in posts if p["kind"] == "fip"]
+    notices += [(c["title"], c["url"], c["date"], set(c.get("fips", [])), False) for c in gh_posts]
+    status_changes = sorted(({"pr": n, "date": p["merged"], **s} for n, p in prs.items() if p["merged"] for s in p["status"]),
+                            key=lambda x: x["date"])
+    readme = [(p["merged"], set(p["readme_fips"])) for p in prs.values() if p["merged"] and p["readme_fips"]]
+    doc_updates = sorted([{"title": f"FIPs#{n}: {p['title']}", "url": p["url"], "date": p["merged"]}
+                          for n, p in prs.items() if p["merged"] and on(p["author"], p["merged"][:7])
+                          and any(DOC_FILES.match(f) for f in p.get("files", []))]
+                         + [c for mo, v in items.items() for c in v.get("core_commits", [])
+                            if on(c["by"], mo) and DOC_COMMIT.search(c["title"])], key=lambda x: x["date"])
+    core_commits = [c for v in items.values() for c in v.get("core_commits", [])]
+
     out = {}
-    for key in keys:
-        src = items.get(key, {})
-        mine = lambda k: [i for i in src.get(k, []) if on(i.get("by"), key)]
-        month_posts = [p for p in posts if p["date"][:7] == key]
+    for key in _month_range(min(items), max(items)):
+        y, mo = map(int, key.split("-"))
+        first = datetime.date(y, mo, 1)
+        last = (datetime.date(y + mo // 12, mo % 12 + 1, 1) - datetime.timedelta(days=1))
+        end = min(last, today)
         got, sub = {k: [] for k, *_ in SUBMETRICS}, {}
 
-        # --- FIP process ---
-        changes = src.get("status_changes", [])
-        due = {}
-        for c in changes:
-            if c["status"] in ANNOUNCED_STATUSES:
-                due.setdefault((c["fip"], c["status"]), c)
-        notices = [(p["title"], p["url"], p["date"], _fips(p["title"])) for p in posts if p["kind"] == "fip"]
-        notices += [(c["title"], c["url"], c["date"], set(c.get("fips", []))) for c in team_comments]
-
-        def announces(title, status):
-            if EXPLAINER.search(title) or not title.startswith("#"):
-                return True  # one-pagers, summaries and GitHub posts naming the FIP count for either step
-            return bool((STATUS_WORDS[status]).search(title))
+        # ---------------- Artifacts: is the record correct, prompt and current? ----------------
+        changes = [c for c in status_changes if c["date"][:7] == key]
         done = 0
-        for (fip, status), c in sorted(due.items()):
-            hit = next((n for n in notices if fip in n[3] and abs(_days(n[2], c["date"])) <= NOTICE_WINDOW and announces(n[0], status)), None)
-            done += bool(hit)
-            label = f"FIP-{fip:04d} → {status}"
-            got["fip_notices"].append({"title": f"✓ {label}: {hit[0]}" if hit else f"✗ {label}: no team announcement found",
-                                       "url": hit[1] if hit else c["url"], "date": hit[2] if hit else c["date"]})
-        sub["fip_notices"] = round(3 * done / len(due)) if due else 3
-        if not due:
-            got["fip_notices"] = [{"title": "No FIP entered Last Call or was accepted this month: nothing to announce", "url": "", "date": key}]
-        prs = {}
         for c in changes:
-            if c["status"] in DECIDED_STATUSES:
-                prs.setdefault(c["pr"], []).append(c)
+            hit = any(c["fip"] in fs and abs(_days(d, c["date"])) <= PROMPT_DAYS for d, fs in readme)
+            done += hit
+            got["records_complete"].append({"title": f"{'✓' if hit else '✗'} FIP-{c['fip']:04d} → {c['status']} (#{c['pr']})"
+                                            + ("" if hit else ": README not updated within 7 days"), "url": prs[c["pr"]]["url"], "date": c["date"]})
+        sub["records_complete"] = _ratio(4, done, len(changes))
+        if not changes:
+            got["records_complete"] = _na("No FIP status change merged this month", key)
+        status_prs = sorted({c["pr"] for c in changes})
         done = 0
-        for n, cs in sorted(prs.items()):
-            c = cs[0]
-            who = [x for x in [c["by"], c.get("merged_by")] + c.get("approvers", []) if on(x, key)]
-            done += bool(who)
-            what = ", ".join(f"FIP-{x['fip']:04d} → {x['status']}" for x in cs)
-            got["fip_status_prs"].append({"title": (f"✓ #{n} {what} (@{who[0]})" if who else f"✗ #{n} {what}: handled outside the team"),
-                                          "url": c["url"], "date": c["date"]})
-        sub["fip_status_prs"] = round(3 * done / len(prs)) if prs else 3
-        if not prs:
-            got["fip_status_prs"] = [{"title": "No FIP status decision merged this month", "url": "", "date": key}]
-        seen = {}
-        for i in mine("reviews") + [x for x in mine("prs_opened") if x.get("repo") == "FIPs"] + \
-                [x for x in mine("discussions") + mine("discussion_comments") if x.get("repo") == "FIPs"]:
-            ref = i["url"].split("#")[0].rsplit("/files", 1)[0]
-            ref = re.sub(r"/(pull|discussions)/(\d+).*", r"/\1/\2", ref)
-            seen.setdefault(ref, i)
-        got["fip_work"] = sorted(seen.values(), key=lambda x: x["date"])
+        for n in status_prs:
+            p = prs[n]
+            days = _days(p["merged"], p["created"])
+            done += days <= PROMPT_DAYS
+            got["status_prompt"].append({"title": f"{'✓' if days <= PROMPT_DAYS else '✗'} #{n} merged in {days} day{'s' * (days != 1)}: {p['title']}",
+                                         "url": p["url"], "date": p["merged"]})
+        sub["status_prompt"] = _ratio(4, done, len(status_prs))
+        if not status_prs:
+            got["status_prompt"] = _na("No status PR merged this month", key)
+        recent = [u for u in doc_updates if 0 <= (end - _d(u["date"])).days <= DOC_DAYS * 2]
+        latest = recent[-1] if recent else None
+        age = (end - _d(latest["date"])).days if latest else None
+        sub["docs_current"] = 2 if age is not None and age <= DOC_DAYS else 1 if latest else 0
+        got["docs_current"] = ([dict(latest, title=f"{'✓' if sub['docs_current'] == 2 else '~'} Last update {age} days before month end: {latest['title']}")]
+                               if latest else _na(f"✗ No process or upgrade doc update in the last {DOC_DAYS * 2} days", key))
 
-        # --- Core Devs cycle ---
+        # ---------------- Core Devs: on cadence, prepared, documented promptly ----------------
         excluded = manual.get("excluded", {}).get(key, {})
         held = [m for m in meetings if m["date"][:7] == key]
         core_posts = sorted((p for p in posts if p["kind"] == "core"), key=lambda p: p["date"])
-        for m in held:
-            if m.get("agenda_created") and on(m.get("agenda_by"), m["agenda_created"][:7]):
-                got["agendas"].append({"title": f"Core Devs #{m['n']} agenda (posted {m['agenda_created'][:10]})", "url": m["agenda_url"], "date": m["agenda_created"][:10]})
-            pre = [p for p in core_posts if 0 <= _days(m["date"], p["date"]) <= 21 and not RECAP.search(p["title"])]
-            got["call_announced"] += pre[:1]
-            if m.get("recording_url"):
-                got["recordings"].append({"title": f"Core Devs #{m['n']} recording", "url": m["recording_url"], "date": m["date"]})
-            if m.get("notes_url"):
-                got["notes"].append({"title": f"Core Devs #{m['n']} notes", "url": m["notes_url"], "date": m["date"]})
-            post = [p for p in core_posts if 0 <= _days(p["date"], m["date"]) <= 30 and RECAP.search(p["title"])]
-            post += [{"title": f"Core Devs #{m['n']} follow-up on the agenda issue", "url": c["url"], "date": c["date"]}
-                     for c in m.get("agenda_comments", []) if on(c["by"], c["date"][:7]) and 0 <= _days(c["date"], m["date"]) <= 30]
-            got["follow_ups"] += post[:1]
         if held:
-            for k in ("agendas", "call_announced", "recordings", "notes", "follow_ups"):
-                sub[k] = min(len(got[k]), 1)
+            m = held[-1]
+            got["call_held"] = [{"title": "✓ " + ", ".join(f"Core Devs #{x['n']} on {x['date']}" for x in held),
+                                 "url": m.get("notes_url") or m.get("agenda_url") or CORE_DEVS_URL, "date": m["date"]}]
+            sub["call_held"] = 1
+            pre = [(m["agenda_created"][:10], f"agenda issue", m.get("agenda_url"))] if m.get("agenda_created") else []
+            pre += [(p["date"], p["title"], p["url"]) for p in core_posts if 0 <= _days(m["date"], p["date"]) <= 21 and not RECAP.search(p["title"])]
+            if pre:
+                d, t, u = min(pre)
+                lead = _days(m["date"], d)
+                sub["agenda_lead"] = 2 if lead >= 5 else 1 if lead >= 1 else 0
+                got["agenda_lead"] = [{"title": f"{'✓' if lead >= 5 else '~' if lead >= 1 else '✗'} Agenda out {lead} day{'s' * (lead != 1)} before #{m['n']} ({t})", "url": u, "date": d}]
+            else:
+                sub["agenda_lead"] = 0
+                got["agenda_lead"] = _na(f"✗ No agenda found before #{m['n']}", key)
+            ref = re.compile(rf"(meeting|core ?devs?|cd)\D{{0,12}}0*{m['n']}\b", re.I)
+            after = [(c["date"], c["title"], c["url"]) for c in core_commits if ref.search(c["title"]) and 0 <= _days(c["date"], m["date"]) <= 60]
+            after += [(p["date"], p["title"], p["url"]) for p in core_posts if RECAP.search(p["title"]) and f"#{m['n']}" in p["title"] and 0 <= _days(p["date"], m["date"]) <= 60]
+            if m.get("notes_url") and m.get("recording_url") and after:
+                d, t, u = min(after)
+                lag = _days(d, m["date"])
+                sub["notes_prompt"] = 2 if lag <= PROMPT_DAYS else 1 if lag <= 21 else 0
+                got["notes_prompt"] = [{"title": f"{'✓' if lag <= PROMPT_DAYS else '~' if lag <= 21 else '✗'} Up {lag} day{'s' * (lag != 1)} after the call: {t}", "url": u, "date": d}]
+            elif m.get("notes_url") and m.get("recording_url"):
+                sub["notes_prompt"] = 1
+                got["notes_prompt"] = [{"title": f"~ #{m['n']} notes and recording are up; publish date not found", "url": m["notes_url"], "date": m["date"]}]
+            else:
+                sub["notes_prompt"] = 0
+                missing = " and ".join(x for x, k in (("notes", "notes_url"), ("recording", "recording_url")) if not m.get(k))
+                got["notes_prompt"] = _na(f"✗ #{m['n']}: no public {missing}", key)
+            dec = m.get("decisions") or []
+            sub["decisions_logged"] = 1 if dec else 0
+            got["decisions_logged"] = ([{"title": f"✓ #{m['n']}: {x}", "url": m.get("notes_url") or CORE_DEVS_URL, "date": m["date"]} for x in dec]
+                                       or _na(f"✗ #{m['n']}: no decisions or action items section in the notes", key))
         else:
-            # No call this month: the duties are getting the next call on track. Post-call duties aren't due.
-            nxt = next((m for m in meetings if m["date"][:7] > key), None)
-            if nxt and nxt.get("agenda_created") and nxt["agenda_created"][:7] <= key:
-                got["agendas"].append({"title": f"Core Devs #{nxt['n']} agenda ready for the {nxt['date']} call", "url": nxt["agenda_url"], "date": nxt["agenda_created"][:10]})
-            got["call_announced"] = [p for p in core_posts if p["date"][:7] == key and not RECAP.search(p["title"])][:1]
-            for k in ("recordings", "notes", "follow_ups"):
-                got[k] = [{"title": "No call this month: not due", "url": "", "date": key}]
-            sub.update(agendas=min(len(got["agendas"]), 1), call_announced=min(len(got["call_announced"]), 1),
-                       recordings=1, notes=1, follow_ups=1)
+            sub.update(call_held=0, agenda_lead=2, notes_prompt=2, decisions_logged=1)
+            got["call_held"] = _na("✗ No Core Devs call this month (moved to the next month)", key)
+            for k in ("agenda_lead", "notes_prompt", "decisions_logged"):
+                got[k] = _na("No call this month: not due", key)
 
-        # --- Upgrades ---
-        got["upgrade_work"] = (mine("upgrade_thread") + [x for x in mine("discussions") + mine("discussion_comments") if x.get("repo") == "core-devs"]
-                               + [p for p in month_posts if p["kind"] == "upgrade"]
-                               + [c for c in manual.get("implementers_calls", []) if c["date"][:7] == key])
-        got["upgrade_work"].sort(key=lambda x: x["date"])
+        # ---------------- Communications: regular, complete, accessible ----------------
+        stream = sorted([p for p in posts + blogs if p["date"][:7] == key] + [c for c in gh_posts if c["date"][:7] == key], key=lambda x: x["date"])
+        weeks = [(1, 7), (8, 14), (15, 21), (22, last.day)]
+        due = done = 0
+        for a, b in weeks:
+            start, stop = datetime.date(y, mo, a), datetime.date(y, mo, b)
+            if start > end:
+                continue
+            hits = [p for p in stream if a <= _d(p["date"]).day <= b]
+            if stop > end and not hits:
+                continue  # current week, nothing yet: not due
+            due += 1
+            done += bool(hits)
+            got["weekly_cadence"].append({"title": f"{'✓' if hits else '✗'} {first.strftime('%b')} {a}–{b}: " + (f"{len(hits)} update{'s' * (len(hits) != 1)}, e.g. {hits[0]['title']}" if hits else "no update"),
+                                          "url": hits[0]["url"] if hits else "", "date": f"{key}-{a:02d}"})
+        sub["weekly_cadence"] = _ratio(4, done, due)
+        dues = {}
+        for c in changes:
+            if c["status"] in ANNOUNCED_STATUSES:
+                dues.setdefault((c["fip"], c["status"]), c)
+        done = 0
+        for (fip, status), c in sorted(dues.items()):
+            hit = next((n for n in notices if fip in n[3] and abs(_days(n[2], c["date"])) <= NOTICE_DAYS
+                        and (not n[4] or EXPLAINER.search(n[0]) or STATUS_WORDS[status].search(n[0]))), None)
+            done += bool(hit)
+            got["fip_announced"].append({"title": f"✓ FIP-{fip:04d} → {status}: {hit[0]}" if hit else f"✗ FIP-{fip:04d} → {status}: no announcement within {NOTICE_DAYS} days",
+                                         "url": hit[1] if hit else prs[c["pr"]]["url"], "date": hit[2] if hit else c["date"]})
+        sub["fip_announced"] = _ratio(3, done, len(dues))
+        if not dues:
+            got["fip_announced"] = _na("No FIP entered Last Call or was accepted this month", key)
+        ex = [p for p in posts + blogs if p["date"][:7] == key and (p["kind"] == "blog" or EXPLAINER.search(p["title"].split(": ", 1)[-1]))]
+        sub["explainer"] = 2 if ex else 0
+        got["explainer"] = ex or _na("✗ No one-pager, summary, forum, recording or blog post this month", key)
 
-        # --- Announcements & upkeep ---
-        got["announcements"] = sorted([p for p in month_posts if p["kind"] == "announce" or (p["kind"] == "fip" and EXPLAINER.search(p["title"]))],
-                                      key=lambda x: x["date"])
-        upkeep = {i["url"]: i for i in mine("prs_opened") + mine("issues_opened") + mine("core_commits")}
-        got["repo_upkeep"] = sorted(upkeep.values(), key=lambda x: x["date"])
+        # ---------------- GitHub: responsive and moving ----------------
+        for kind, pool, label in (("pr_response", prs, "FIPs#"), ("discussion_response", discussions, "Discussion #")):
+            due = done = 0
+            for n, x in sorted(pool.items()):
+                if x["created"][:7] != key:
+                    continue
+                first_resp = next((a for a in x["activity"] if a[1] != x["author"]), None)
+                waited = _days(first_resp[0], x["created"]) if first_resp else None
+                closed = x.get("closed") or ""
+                if kind == "pr_response" and closed and _days(closed, x["created"]) <= PROMPT_DAYS and not first_resp:
+                    if x.get("merged"):
+                        first_resp, waited = (closed, "merged"), _days(closed, x["created"])
+                    else:
+                        continue  # withdrawn by the author before anyone needed to answer
+                age = (end - _d(x["created"])).days
+                if (waited is None or waited > PROMPT_DAYS) and age < PROMPT_DAYS:
+                    continue  # still inside its first week
+                ok = waited is not None and waited <= PROMPT_DAYS
+                due += 1
+                done += ok
+                got[kind].append({"title": (f"✓ {label}{n} answered in {waited} day{'s' * (waited != 1)} (@{first_resp[1]})" if ok
+                                            else f"✗ {label}{n} " + (f"waited {waited} days" if waited is not None else "no response yet")) + f": {x['title']}",
+                                  "url": x["url"], "date": x["created"]})
+            sub[kind] = _ratio(6, done, due)
+            if not due:
+                got[kind] = _na("Nothing new to answer this month", key)
+        open_prs = [(n, p) for n, p in prs.items() if _d(p["created"]) <= end and (not p["closed"] or _d(p["closed"]) > end)]
+        done = 0
+        for n, p in sorted(open_prs):
+            touches = [a[0] for a in p["activity"] if _d(a[0]) <= end] + [p["created"]]
+            idle = (end - _d(max(touches))).days
+            ok = idle <= BACKLOG_DAYS
+            done += ok
+            got["backlog_active"].append({"title": f"{'✓' if ok else '✗'} #{n} last touched {idle} days before month end: {p['title']}", "url": p["url"], "date": max(touches)})
+        got["backlog_active"].sort(key=lambda x: x["title"][0] != "✗")
+        sub["backlog_active"] = _ratio(6, done, len(open_prs))
+        if not open_prs:
+            got["backlog_active"] = _na("No open FIP PRs", key)
 
-        for k, _, cap, _ in SUBMETRICS:
-            sub.setdefault(k, min(len(got[k]), cap))
         points = {c["id"]: 0 for c in CATEGORIES}
         for k, cat, cap, _ in SUBMETRICS:
             points[cat] += sub[k]
@@ -336,10 +439,10 @@ def build_months():
         elif held:
             meeting = {"html": "📅 Core Devs " + names}
         else:
-            meeting = {"html": "📅 No Core Devs call this month (rescheduled); only next-call preparation is scored", "muted": True}
+            meeting = {"html": "📅 No Core Devs call this month", "muted": True}
         clean = {k: [{f: i.get(f, "") for f in ("title", "url", "date")} for i in v] for k, v in got.items()}
         out[key] = {"points": points, "sub": sub, "meeting": meeting, "items": clean,
-                    "participants": len(src.get("participants", []))}
+                    "participants": len(items.get(key, {}).get("participants", []))}
         if excluded:
             out[key]["excluded"] = excluded
         if key in manual.get("partial", {}):
@@ -467,7 +570,7 @@ def checkmath(m):
                      if i.get("url") else f'<li>{html.escape(i["title"])} ')
                     + f'<span class="cm-date">{i["date"]}</span></li>' for i in its[:15])
                 more = f'<li class="cm-date">… and {len(its) - 15} more</li>' if len(its) > 15 else ""
-                found = k not in RATIO_DUTIES and len(its) > cap
+                found = False
                 head = f'{name}: <strong>{m["sub"][k]}/{cap}</strong>' + (f' ({len(its)} found)' if found else "")
                 rows.append(f'<details class="cm-items"><summary>{head}</summary><ul>{links}{more}</ul></details>' if its
                             else f'<div class="cm-items-empty">{head}</div>')
@@ -494,7 +597,7 @@ def methodology(months):
     held = {m["date"][:7] for m in meetings}
     no_call = [label(m) + (" (excluded)" if m["excluded"] else "") for m in months if m["key"] not in held]
     events = ", ".join(f'{t} ({full(by_key[k]["date"])}: {by_key[k]["index"]:.1f}%)' for t, k in NOTABLE_EVENTS if k in by_key)
-    subs = "".join(f"<li>{name}: " + (f"{cap} points, share of those due" if k in RATIO_DUTIES else f"cap {cap}") + "</li>" for k, _, cap, name in SUBMETRICS)
+    subs = "".join(f"<li><strong>{name}</strong> ({cap} pts). To raise it: {HOW_TO_RAISE[k]}</li>" for k, _, cap, name in SUBMETRICS)
     team = json.loads((ROOT / "data" / "manual.json").read_text(encoding="utf-8"))["team"]
     roster = "; ".join(f'{html.escape(t["name"])} ({t["from"]} to {t["to"] or "now"}'
                        + (f', GitHub @{t["github"]}' if t["github"] else ", Slack only") + ")" for t in team)
@@ -503,15 +606,15 @@ def methodology(months):
     <summary>Methodology &amp; Data Sources</summary>
     <div class="method-body">
       <h4>What this measures</h4>
-      <p>How well the Filecoin Foundation governance team carries out its own duties: stewarding FIPs through Last Call and acceptance, running the Core Devs cycle, coordinating network upgrades, and keeping the community informed. Only work done by the team counts, and work the team doesn&rsquo;t own (writing FIPs, reviewing code, shipping releases) neither adds nor subtracts. It does not judge whether individual decisions were right.</p>
+      <p>How effectively Filecoin governance is run and shown in public, month by month: whether decisions are recorded correctly and promptly, whether Core Devs keeps its cadence and documents its calls, whether the community hears about every decision on a regular rhythm, and whether the FIP process answers people and keeps work moving. It grades how the process is run, which is the governance team&rsquo;s job. It is not a count of activity and does not judge whether individual decisions were right. A fair score, not a perfect one, is the goal.</p>
       <h4>Scoring</h4>
       <p><code>Index = {formula}</code></p>
-      <p>Two kinds of sub-metric. <strong>Duties</strong> score the share of what was due that month: every FIP that entered Last Call or was accepted should be announced, and every FIP status PR should go through the team. A month with nothing due earns full marks, so a quiet month isn&rsquo;t marked down. <strong>Activity</strong> sub-metrics count linked items up to a cap, so a burst of posts can&rsquo;t inflate the score. Each month&rsquo;s breakdown lists the items, with &check; and &cross; against each duty.</p>
+      <p>Every sub-metric measures timeliness, cadence, coverage or responsiveness, so more posts or PRs don&rsquo;t raise it on their own. Ten posts in one week earn the same as one. Most sub-metrics are the share of what was due that month (every status change, every new PR); a month with nothing due earns full marks. Each month&rsquo;s breakdown lists what was checked, marked &check; (met), ~ (partly) or &cross; (missed), with links. Each sub-metric below says what would raise it.</p>
       <ul>{subs}</ul>
-      <h4>Who counts as the team</h4>
-      <p>{roster}. A person&rsquo;s work counts only for the months they held the role. Work without a public link (DMs, calls with no record) can&rsquo;t be scored.</p>
+      <h4>Whose work counts</h4>
+      <p>Announcements, updates, explainers and process-doc updates count when the governance team made them: {roster}, each for the months they held the role. GitHub responsiveness and status PRs count whoever acts (an editor, an author&rsquo;s reviewer or the team), because the team&rsquo;s job is to make sure someone does. Work without a public link (DMs, Implementers calls with no record) can&rsquo;t be scored.</p>
       <h4>Core Devs months</h4>
-      <p>A month with a call is scored on that call&rsquo;s agenda, announcement, recording, notes and follow-up. A month whose call moved to the next month is scored only on preparing the next call. When a call is cancelled (for example over the holidays), Core Devs is left out of that month and the other weights are rescaled.</p>
+      <p>A month with a call is scored on that call. A month whose call slipped into the next month loses the &ldquo;call held&rdquo; point only. When a call is cancelled with a notice (for example over the holidays), Core Devs is left out of that month and the other weights are rescaled.</p>
       <h4>Sources</h4>
       <p>Collected by <code>collect.py</code> from <code>filecoin-project/FIPs</code> (PRs, status changes, reviews, Discussions), <code>filecoin-project/core-devs</code> (agendas, notes, recordings, upgrade planning Discussions, commits) and the network upgrade thread in <code>filecoin-project/community</code>. The team&rsquo;s Slack posts in #fil-gov, #fil-fips, #fil-implementers, #fil-governance-wg and the members-only #fil-core-devs are pulled read-only and listed in <code>data/manual.json</code>, with blog posts the department published or coordinated. The headline also shows a 3-month average.</p>
       <h4>Core Devs calls ({first} &ndash; {last})</h4>
@@ -545,8 +648,8 @@ def render(months):
     return f"""{head}<body>
 <div class="page">
   <div class="header">
-    <h1>Governance Team Performance Index</h1>
-    <div class="subtitle">Filecoin Foundation governance team &middot; How well the team carries out its own duties &middot; every point links to a public record</div>
+    <h1>Governance Transparency Index</h1>
+    <div class="subtitle">Filecoin Protocol &middot; How effectively governance is run and shown in public &middot; every point links to a public record</div>
   </div>
   <div class="hero">
     <div class="hero-label">Overall Index Score &mdash; {"Current Month (in progress)" if latest.get("partial") else "Latest Complete Month"}</div>
@@ -588,7 +691,7 @@ def render(months):
     </div>
   </details>
   {methodology(months)}  <div class="footer">
-    <p>Governance Team Performance Index &middot; GitHub and Slack data</p>
+    <p>Governance Transparency Index &middot; GitHub and Slack data</p>
     <p class="update-note">Last generated: {today} &middot; Source: filecoin-project/FIPs + core-devs + governance Slack channels &middot; Latest month: {lf}</p>
   </div>
 </div>

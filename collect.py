@@ -62,29 +62,44 @@ def item(title, url, date, by="", **extra):
 def collect(since):
     items = defaultdict(lambda: defaultdict(list))
     participants = defaultdict(set)
+    records = {"prs": {}, "discussions": {}}
 
     def add(ts, key, it):
         if ts[:7] >= since:
             items[ts[:7]][key].append(it)
 
     # --- FIPs pull requests: status changes, reviews, PRs opened by each person ---
-    prs = [p for p in gh(f"repos/{FIPS}/pulls?state=all&per_page=100") if max(p["created_at"], p["updated_at"])[:7] >= since]
+    # Every PR still open at the start of the window, or opened since, so stale ones count against the backlog.
+    prs = [p for p in gh(f"repos/{FIPS}/pulls?state=all&per_page=100") if not p["closed_at"] or p["closed_at"][:7] >= since]
 
     def pr_detail(p):
         n = p["number"]
         files = gh(f"repos/{FIPS}/pulls/{n}/files?per_page=100") if p["merged_at"] else []
         reviews = gh(f"repos/{FIPS}/pulls/{n}/reviews?per_page=100")
         comments = gh(f"repos/{FIPS}/pulls/{n}/comments?per_page=100")
+        convo = gh(f"repos/{FIPS}/issues/{n}/comments?per_page=100")
         merged_by = ""
         if p["merged_at"] and any(STATUS_LINE.search(f.get("patch") or "") for f in files):
             merged_by = login({"user": gh(f"repos/{FIPS}/pulls/{n}", paginate=False).get("merged_by")})
-        return p, files, reviews, comments, merged_by
+        return p, files, reviews, comments, convo, merged_by
 
     with ThreadPoolExecutor(6) as ex:
         details = list(ex.map(pr_detail, prs))
 
-    for p, files, reviews, comments, merged_by in details:
+    for p, files, reviews, comments, convo, merged_by in details:
         n, title, url, author = p["number"], p["title"], p["html_url"], login(p)
+        acts = sorted([(r.get("submitted_at") or "", login(r)) for r in reviews] + [(c["created_at"], login(c)) for c in comments + convo])
+        acts = [(t[:10], who) for t, who in acts if t and who and who != author and not who.endswith("[bot]")]
+        readme_fips = sorted({int(x) for f in files if f["filename"] == "README.md"
+                              for line in (f.get("patch") or "").splitlines() if line.startswith("+")
+                              for x in re.findall(r"fip-0*(\d+)\.md", line, re.I)})
+        records["prs"][n] = {"title": title, "url": url, "author": author, "created": p["created_at"][:10],
+                             "closed": (p["closed_at"] or "")[:10], "merged": (p["merged_at"] or "")[:10],
+                             "draft": bool(p.get("draft")), "activity": acts, "readme_fips": readme_fips,
+                             "status": [{"fip": int(m.group(2)), "status": st.strip().title()}
+                                        for f in files for m in [re.search(r"(fip|frc)-0*(\d+)\.md$", f["filename"], re.I)]
+                                        if m and f["status"] != "added" for st in STATUS_LINE.findall(f.get("patch") or "")],
+                             "files": [f["filename"] for f in files]}
         if p["created_at"][:7] >= since:
             participants[p["created_at"][:7]].add(author)
             add(p["created_at"], "prs_opened", item(f"FIPs#{n} opened: {title}", url, p["created_at"], author, repo="FIPs"))
@@ -126,6 +141,10 @@ def collect(since):
         with ThreadPoolExecutor(6) as ex:
             for d, cs in ex.map(lambda d: discussion_comments(repo, d), ds):
                 t = d["title"]
+                if repo == FIPS:
+                    records["discussions"][d["number"]] = {
+                        "title": t, "url": d["html_url"], "author": login(d), "created": d["created_at"][:10],
+                        "activity": [(c["created_at"][:10], login(c)) for c in sorted(cs, key=lambda c: c["created_at"]) if login(c) != login(d)]}
                 if d["created_at"][:7] >= since:
                     participants[d["created_at"][:7]].add(login(d))
                     add(d["created_at"], "discussions", item(f"{short} Discussion #{d['number']} opened: {t}", d["html_url"], d["created_at"],
@@ -158,7 +177,7 @@ def collect(since):
     for mo in sorted(items):
         out[mo] = {k: sorted(v, key=lambda x: x["date"]) for k, v in items[mo].items()}
         out[mo]["participants"] = sorted(participants.get(mo, []))
-    return out, meetings
+    return out, meetings, records
 
 
 def core_devs_meetings(since):
@@ -192,6 +211,7 @@ def core_devs_meetings(since):
         if not m.get("date") or m["date"][:7] < since:
             continue
         m["agenda_created"] = m.get("agenda_created") or ""
+        m["decisions"] = m.get("decisions") or notes_decisions(n)
         if m.get("agenda_url"):
             m["agenda_comments"] = [{"by": login(c), "date": c["created_at"][:10], "url": c["html_url"]}
                                     for c in gh(f"repos/{CORE}/issues/{m['agenda_url'].rsplit('/', 1)[1]}/comments?per_page=100")]
@@ -201,11 +221,35 @@ def core_devs_meetings(since):
     return meetings
 
 
+DECISION_HEADING = re.compile(r"decision|action item|next step|outcome|resolution|takeaway|agreed|accepted|confirmed|key dates|final(ized)? scope", re.I)
+
+
+def notes_decisions(n):
+    """Lines under decision-type headings in Meeting 00NN.md."""
+    path = f"Core Dev Meetings/Meeting {n:04d}.md"
+    out = subprocess.run(["gh", "api", f"repos/{CORE}/contents/{urllib.parse.quote(path)}", "--jq", ".content"], capture_output=True, text=True)
+    if out.returncode != 0 or not out.stdout.strip():
+        return []
+    text = base64.b64decode(out.stdout).decode("utf-8", "replace")
+    stack, found = [], []
+    for line in text.splitlines():
+        h = re.match(r"\s*(#+)\s*(.*)", line)
+        if h:
+            lvl = len(h.group(1))
+            stack = [x for x in stack if x[0] < lvl] + [(lvl, bool(DECISION_HEADING.search(h.group(2))))]
+            continue
+        body = re.sub(r"^\s*([-*•]|\d+\.)\s+", "", line).strip()
+        if any(x[1] for x in stack) and body and not body.startswith(("---", "|")):
+            found.append(re.sub(r"[*_`]", "", body)[:160])
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2024-07")
     args = ap.parse_args()
-    data, meetings = collect(args.since)
+    data, meetings, records = collect(args.since)
+    (ROOT / "data" / "records.json").write_text(json.dumps(records, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "data" / "items.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "data" / "meetings.json").write_text(json.dumps(meetings, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Wrote data/items.json ({len(data)} months) and data/meetings.json ({len(meetings)} meetings)")
