@@ -99,24 +99,24 @@ CATEGORIES = [
 # =============================================================================
 MONTHLY_SCORES = {
     # BEGIN GENERATED
-    "2024-07": {"artifacts": 0.500, "core_devs": 0.167, "comms": 0.333, "github": 0.444},
-    "2024-08": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.556, "github": 0.889},
-    "2024-09": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.556, "github": 0.889},
+    "2024-07": {"artifacts": 0.500, "core_devs": 0.167, "comms": 0.556, "github": 0.444},
+    "2024-08": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.667, "github": 0.889},
+    "2024-09": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.778, "github": 0.889},
     "2024-10": {"artifacts": 0.400, "core_devs": 0.000, "comms": 0.778, "github": 0.444},
-    "2024-11": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.889, "github": 0.611},
-    "2024-12": {"artifacts": 1.000, "core_devs": 1.000, "comms": 0.333, "github": 0.778},
-    "2025-01": {"artifacts": 0.800, "core_devs": 0.167, "comms": 0.333, "github": 0.833},
-    "2025-02": {"artifacts": 0.800, "core_devs": 1.000, "comms": 0.778, "github": 0.778},
-    "2025-03": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.889, "github": 0.556},
+    "2024-11": {"artifacts": 0.700, "core_devs": 1.000, "comms": 1.000, "github": 0.611},
+    "2024-12": {"artifacts": 1.000, "core_devs": 1.000, "comms": 0.556, "github": 0.778},
+    "2025-01": {"artifacts": 0.800, "core_devs": 0.167, "comms": 0.444, "github": 0.833},
+    "2025-02": {"artifacts": 0.800, "core_devs": 1.000, "comms": 0.889, "github": 0.778},
+    "2025-03": {"artifacts": 0.600, "core_devs": 1.000, "comms": 1.000, "github": 0.556},
     "2025-04": {"artifacts": 0.700, "core_devs": 0.000, "comms": 1.000, "github": 0.611},
     "2025-05": {"artifacts": 0.700, "core_devs": 0.167, "comms": 0.222, "github": 0.722},
     "2025-06": {"artifacts": 0.400, "core_devs": 0.167, "comms": 0.111, "github": 0.722},
     "2025-07": {"artifacts": 0.600, "core_devs": 0.000, "comms": 0.222, "github": 0.667},
     "2025-08": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.667, "github": 0.722},
     "2025-09": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.722},
-    "2025-10": {"artifacts": 0.900, "core_devs": 0.667, "comms": 0.111, "github": 0.778},
-    "2025-11": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.333, "github": 0.667},
-    "2025-12": {"artifacts": 0.300, "core_devs": 1.000, "comms": 0.333, "github": 0.556},
+    "2025-10": {"artifacts": 0.900, "core_devs": 0.667, "comms": 0.444, "github": 0.778},
+    "2025-11": {"artifacts": 0.400, "core_devs": 0.833, "comms": 0.444, "github": 0.667},
+    "2025-12": {"artifacts": 0.300, "core_devs": 1.000, "comms": 0.444, "github": 0.556},
     "2026-01": {"artifacts": 0.400, "core_devs": 1.000, "comms": 0.444, "github": 0.500},
     "2026-02": {"artifacts": 0.400, "core_devs": 1.000, "comms": 0.667, "github": 0.500},
     "2026-03": {"artifacts": 0.700, "core_devs": 1.000, "comms": 0.000, "github": 0.778},
@@ -125,9 +125,9 @@ MONTHLY_SCORES = {
     "2026-06": {"artifacts": 0.500, "core_devs": 1.000, "comms": 0.222, "github": 0.722},
     "2026-07": {"artifacts": 0.000, "core_devs": 0.167, "comms": 0.444, "github": 0.389},
     "2026-08": {"artifacts": 0.400, "core_devs": 1.000, "comms": 0.667, "github": 0.778},
-    "2026-09": {"artifacts": 0.900, "core_devs": None, "comms": 0.444, "github": 0.556},
-    "2026-10": {"artifacts": 0.900, "core_devs": 1.000, "comms": 0.889, "github": 0.667},
-    "2026-11": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.333, "github": 0.889},
+    "2026-09": {"artifacts": 0.900, "core_devs": None, "comms": 0.556, "github": 0.556},
+    "2026-10": {"artifacts": 0.900, "core_devs": 1.000, "comms": 1.000, "github": 0.667},
+    "2026-11": {"artifacts": 0.600, "core_devs": 1.000, "comms": 0.556, "github": 0.889},
     "2026-12": {"artifacts": 0.600, "core_devs": None, "comms": 0.778, "github": 0.500},
     # END GENERATED
 }
@@ -155,7 +155,7 @@ SUBMETRICS = [
     ("recordings", "core_devs", 1, "Recording published"),
     ("decisions_ais", "core_devs", 4, "Decisions & action items in the notes"),
     ("network_updates", "comms", 6, "Governance & upgrade updates on GitHub"),
-    ("public_blogs", "comms", 3, "Blog posts & FIP explainers"),
+    ("public_blogs", "comms", 3, "Blog posts, FIP explainers & Slack announcements"),
     ("issue_updates", "github", 6, "Issues opened or closed"),
     ("review_comments", "github", 6, "PR reviews & review comments"),
     ("fip_transitions", "github", 6, "FIP lifecycle transitions"),
@@ -178,7 +178,7 @@ def build_months():
     manual = json.loads((ROOT / "data" / "manual.json").read_text(encoding="utf-8"))
     keys = _month_range(min(items), max(items))
     blogs = {}
-    for b in manual.get("public_blogs", []):
+    for b in manual.get("public_blogs", []) + manual.get("slack_posts", []):
         blogs.setdefault(b["date"][:7], []).append(b)
     out = {}
     for key in keys:
@@ -377,7 +377,7 @@ def methodology(months):
       <h4>Core Devs months</h4>
       <p>A month with a call earns the agenda, recording and decision points from that call. A month without a call earns the agenda point if the next call&rsquo;s agenda was posted that month. When a call is cancelled or not scheduled (for example over the December holidays), Core Devs is left out of that month and the other three weights are rescaled, so the month isn&rsquo;t marked down for it.</p>
       <h4>Sources</h4>
-      <p>Collected by <code>collect.py</code> from <code>filecoin-project/FIPs</code> (PRs, status changes, reviews, Discussions, issues), <code>filecoin-project/core-devs</code> (agendas, notes, recordings, upgrade docs, commits) and the network upgrade thread in <code>filecoin-project/community</code>. Blog posts and FIP one-pagers shared on Slack are listed by hand in <code>data/manual.json</code> with links. The headline also shows a 3-month average, which smooths out quiet months between network upgrades.</p>
+      <p>Collected by <code>collect.py</code> from <code>filecoin-project/FIPs</code> (PRs, status changes, reviews, Discussions, issues), <code>filecoin-project/core-devs</code> (agendas, notes, recordings, upgrade docs, commits) and the network upgrade thread in <code>filecoin-project/community</code>. Blog posts are listed by hand, and governance posts in the public Slack channels #fil-gov and #fil-governance-wg (FIP one-pagers, Last Call and Accepted notices, weekly updates, call and forum announcements) are pulled read-only from Slack; both live in <code>data/manual.json</code> with links. The headline also shows a 3-month average, which smooths out quiet months between network upgrades.</p>
       <h4>Core Devs calls ({first} &ndash; {last})</h4>
       <p>{cal}. Months without a call: {", ".join(no_call)}.</p>
       <h4>Notable Events</h4>

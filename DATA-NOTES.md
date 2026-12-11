@@ -17,7 +17,7 @@ Every point is one public item, and each month's breakdown links to the items be
 | | Recording published (1) | A public recording link in the core-devs README |
 | | Decisions & action items (4) | Lines under decision, outcome, next-step or action-item headings in that call's notes |
 | Communications (20%) | Governance & upgrade updates on GitHub (6) | Network upgrade thread posts; core-devs commits (notes, upgrade docs, README) |
-| | Blog posts & FIP explainers (3) | Posts on fil.org / filecoin.io / The Upload about governance, FIPs or upgrades, and FIP one-pagers shared on Slack (listed in `data/manual.json`) |
+| | Blog posts, FIP explainers & Slack announcements (3) | Posts on fil.org / filecoin.io / The Upload about governance, FIPs or upgrades (`public_blogs`), and governance posts in the public Slack channels #fil-gov and #fil-governance-wg: FIP one-pagers, Last Call and Accepted notices, weekly updates, call and forum announcements (`slack_posts`, pulled read-only) |
 | GitHub (30%) | Issues opened or closed (6) | Issues in FIPs and core-devs |
 | | PR reviews & review comments (6) | Reviews and inline comments on FIPs PRs by someone other than the author |
 | | FIP lifecycle transitions (6) | Status changes plus new FIP and FRC drafts merged |
@@ -33,13 +33,13 @@ The index is the weighted sum of the four categories. The headline also shows a 
 ## Files and refreshing
 
 - `collect.py` pulls the GitHub items into `data/items.json` and the Core Devs calls into `data/meetings.json`. It needs the GitHub CLI.
-- `data/manual.json` holds what GitHub can't show: blog posts and Slack explainers (with links), meeting-date corrections, exclusions, and decisions read by hand where notes don't use headings.
+- `data/manual.json` holds what GitHub can't show: blog posts and public Slack governance posts (with links), meeting-date corrections, exclusions, and decisions read by hand where notes don't use headings.
 - `generate_governance_index.py` scores every month, writes `data/months.json` (points plus the linked items) and `MONTHLY_SCORES`, and builds a standalone `index.html`. The FIPs dashboard reads `MONTHLY_SCORES` and `data/months.json`.
 
-To refresh: run `python3 collect.py`, add any new blog posts, explainers or exclusions to `data/manual.json`, then run `python3 generate_governance_index.py` and commit.
+To refresh: run `python3 collect.py`, add any new blog posts, Slack governance posts or exclusions to `data/manual.json`, then run `python3 generate_governance_index.py` and commit.
 
 ## Known gaps
 
-- **Blog posts and Slack explainers:** these are listed by hand, so a post that isn't added to `data/manual.json` doesn't count.
+- **Blog posts and Slack posts:** these are listed by hand, so a post that isn't added to `data/manual.json` doesn't count. Slack posts come from the two public governance channels only; cross-posts to #fil-fips and #fil-chinese aren't counted twice. Slack message links open only for workspace members.
 - **Core Devs #80 and #81 (May and June 2025):** these have agendas but no public notes or recording, so they score only the agenda point.
 - **Earlier hand-scored version:** all months were rescored from linked items in December 2026, so they differ from the hand-scored version previously on the standalone site.
