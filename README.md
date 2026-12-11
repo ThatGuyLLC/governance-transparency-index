@@ -19,6 +19,7 @@ Scores are calculated monthly from a source CSV: `Filecoin Governance Transparen
 
 - `governance-index.html` — the self-contained dashboard (open in any browser, no build step)
 - `generate_governance_index.py` — regenerates the HTML from hardcoded monthly scores
+- `governance-data.csv` — monthly raw counts (Jul 2024 – Nov 2026) the dashboard loads on start; see `DATA-NOTES.md` for how each metric is counted
 
 ## How to update
 

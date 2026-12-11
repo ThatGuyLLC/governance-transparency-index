@@ -444,13 +444,27 @@ function FilecoinGovernanceIndex() {
       q3: 0,
       q4: 0
     };
-    const q3Months = monthlyData.filter(d => ['Jul', 'Aug', 'Sep'].includes(d.month));
-    const q4Months = monthlyData.filter(d => ['Oct', 'Nov', 'Dec'].includes(d.month));
-    const q3Avg = q3Months.length > 0 ? q3Months.reduce((sum, d) => sum + d.final, 0) / q3Months.length : 0;
-    const q4Avg = q4Months.length > 0 ? q4Months.reduce((sum, d) => sum + d.final, 0) / q4Months.length : 0;
+    // Group months into quarters. Labels look like "Jul '24"; a bare "Jul" has no year.
+    const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const groups = [];
+    monthlyData.forEach(d => {
+      const parts = String(d.month).trim().split(/\s+/);
+      const idx = names.indexOf(parts[0].slice(0, 3));
+      if (idx < 0) return;
+      const year = parts[1] ? parts[1].replace(/'/g, '') : '';
+      const key = 'Q' + (Math.floor(idx / 3) + 1) + (year ? " '" + year.slice(-2) : '');
+      let g = groups.find(x => x.key === key);
+      if (!g) groups.push(g = { key, months: [] });
+      g.months.push(d);
+    });
+    const avg = g => g ? g.months.reduce((sum, d) => sum + d.final, 0) / g.months.length : 0;
+    const latest = groups[groups.length - 1];
+    const previous = groups[groups.length - 2];
     return {
-      q3: q3Avg,
-      q4: q4Avg
+      q3: avg(previous),
+      q4: avg(latest),
+      q3Label: previous ? previous.key + ' Avg' : 'Prev Qtr Avg',
+      q4Label: latest ? latest.key + ' Avg' : 'Qtr Avg'
     };
   }, [monthlyData]);
   if (isLoading) {
@@ -914,10 +928,10 @@ function FilecoinGovernanceIndex() {
       marginTop: 24
     }
   }, [{
-    label: 'Q3 Avg',
+    label: quarterlyAverages.q3Label || 'Q3 Avg',
     value: (quarterlyAverages.q3 * 100).toFixed(0)
   }, {
-    label: 'Q4 Avg',
+    label: quarterlyAverages.q4Label || 'Q4 Avg',
     value: (quarterlyAverages.q4 * 100).toFixed(0)
   }].map(q => /*#__PURE__*/React.createElement("div", {
     key: q.label,
